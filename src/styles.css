@@ -700,6 +700,25 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
    Register page
    ========================================================================== */
 .rg { padding-top: calc(var(--hdr) + clamp(40px, 6vw, 80px)); padding-bottom: clamp(80px, 10vw, 140px); }
+
+/* ---------- hackathon event page ---------- */
+.hk-hero { padding-bottom: clamp(80px, 10vw, 140px); }
+.hk-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; color: var(--dim); }
+.hk-meta span { border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 12px; }
+.hk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 64px; }
+.hk-card { display: grid; gap: 18px; min-height: 240px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--rule); border-radius: 26px; background: var(--ink-2); }
+.hk-card span { color: var(--dim); }
+.hk-card strong { align-self: end; font: 600 clamp(1.8rem, 3.5vw, 3.4rem)/.95 var(--f-display); letter-spacing: -.05em; }
+.hk-card p { color: var(--mute); }
+.hk-card-signal { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+.hk-card-signal span, .hk-card-signal p { color: rgba(11, 13, 0, .7); }
+.hk-track { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 64px; padding: clamp(28px, 4vw, 56px); border: 1px solid var(--rule-2); border-radius: 30px; background: var(--paper); color: var(--ink); }
+.hk-track > div { display: grid; gap: 20px; align-content: start; }
+.hk-track .mono { color: rgba(8, 8, 8, .55); }
+.hk-track h2 { font: 600 clamp(2.8rem, 7vw, 7rem)/.9 var(--f-display); letter-spacing: -.06em; }
+.hk-track p { max-width: 34ch; color: rgba(8, 8, 8, .66); font-size: 1.1rem; }
+.hk-track strong { font: 600 clamp(2.4rem, 5vw, 5rem)/1 var(--f-display); color: var(--ink); letter-spacing: -.05em; }
+.hk-final { padding-top: clamp(100px, 14vw, 190px); }
 .rg-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
 .rg-title { font: 600 clamp(2.8rem, 6.4vw, 5.8rem)/.95 var(--f-display); letter-spacing: -.05em; }
 .rg-lede { color: var(--mute); margin-top: 22px; max-width: 46ch; font-size: 1.08rem; }
@@ -878,6 +897,7 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
   .sel-tab { border: 1px solid var(--rule); border-radius: 999px; padding: 12px 16px !important; }
   .sel-tab[aria-selected="true"] { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
   .sel-tab[aria-selected="true"] .mono { color: inherit; }
+  .hk-grid, .hk-track { grid-template-columns: 1fr; }
   .sel-bar, .sel-hint { display: none; }
   .sel-name { font-size: 1rem; }
   .hacc { flex-direction: column; }
