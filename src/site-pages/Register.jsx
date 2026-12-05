@@ -154,6 +154,8 @@ export default function Register() {
         .from('hackathons')
         .select('id')
         .in('status', ['published', 'registration_open'])
+        .lte('registration_opens_at', new Date().toISOString())
+        .gte('registration_closes_at', new Date().toISOString())
         .order('starts_at', { ascending: true, nullsFirst: false })
         .limit(1)
         .maybeSingle();

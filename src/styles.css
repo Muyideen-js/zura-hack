@@ -705,6 +705,17 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .hk-hero { padding-bottom: clamp(80px, 10vw, 140px); }
 .hk-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; color: var(--dim); }
 .hk-meta span { border: 1px solid var(--rule-2); border-radius: 999px; padding: 8px 12px; }
+.event-countdown { display: inline-grid; gap: 14px; width: max-content; min-width: min(100%, 390px); margin-top: 28px; padding: 18px 20px; border: 1px solid var(--rule-2); border-radius: 20px; background: rgba(8, 8, 8, .45); }
+.event-countdown > span { color: var(--signal); }
+.event-countdown > strong { font: 600 clamp(2rem, 4vw, 3.8rem)/.9 var(--f-display); letter-spacing: -.05em; }
+.event-countdown > p { max-width: 34ch; color: var(--mute); }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(52px, 1fr)); gap: 10px; }
+.countdown-grid div { display: grid; gap: 5px; }
+.countdown-grid strong { font: 600 clamp(1.6rem, 3vw, 2.6rem)/1 var(--f-display); letter-spacing: -.04em; }
+.countdown-grid span { color: var(--dim); font-size: .58rem; }
+.event-countdown.is-closed { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+.event-countdown.is-closed > span, .event-countdown.is-closed > p { color: rgba(11, 13, 0, .7); }
+.closed-banner { display: inline-flex; align-items: center; min-height: 52px; padding: 0 18px; border: 1px solid var(--rule-2); border-radius: 999px; color: var(--dim); }
 .hk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 64px; }
 .hk-card { display: grid; gap: 18px; min-height: 240px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--rule); border-radius: 26px; background: var(--ink-2); }
 .hk-card span { color: var(--dim); }
