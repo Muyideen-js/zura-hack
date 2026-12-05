@@ -3,6 +3,7 @@ import { Reveal, SectionHead, Words } from '../components/site/Motion.jsx';
 import { EventCountdown, RegistrationStatus } from '../components/site/EventCountdown.jsx';
 
 const fallback = {
+  name: 'Zura Hack: Beta Edition',
   summary: 'An online hackathon for builders everywhere.',
   description: 'Build something meaningful with developers, designers and founders from anywhere.',
   status: 'registration_open',
@@ -18,14 +19,16 @@ function date(value, options = {}) {
 export default function Hackathon({ event }) {
   const data = event || fallback;
   const track = data.tracks?.[0] || fallback.tracks[0];
+  const format = data.format === 'online' ? 'Online' : data.format === 'in_person' ? 'In-person' : 'Online + in-person';
+  const dateRange = `${date(data.starts_at, { day: 'numeric', month: 'short' })} — ${date(data.ends_at, { day: 'numeric', month: 'short', year: 'numeric' })}`;
   return (
     <main id="main">
       <section className="ph hk-hero">
         <div className="shell">
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Hackathon</span></Reveal>
-          <Words now as="h1" className="ph-title" text="Zura Hack: *Beta Edition.*" />
+          <Words now as="h1" className="ph-title" text={data.name || fallback.name} />
           <Reveal now as="p" className="ph-lede" delay={0.2}>{data.summary}</Reveal>
-          <Reveal now className="hk-meta mono" delay={0.3}><span>Online</span><span>07–20 Dec 2026</span><span>WAT</span></Reveal>
+          <Reveal now className="hk-meta mono" delay={0.3}><span>{format}</span><span>{dateRange}</span><span>WAT</span></Reveal>
           <EventCountdown startsAt={data.starts_at} endsAt={data.ends_at} />
           <Reveal now className="row-gap" delay={0.4}>
             <RegistrationStatus opensAt={data.registration_opens_at} closesAt={data.registration_closes_at} />
@@ -36,10 +39,10 @@ export default function Hackathon({ event }) {
 
       <section className="sec" id="details" aria-labelledby="details-h">
         <div className="shell">
-          <SectionHead index="01" kicker="The event" title="Build from *anywhere.*" id="details-h" lede={data.description} />
+          <SectionHead index="01" kicker="The event" title={data.format === 'online' ? 'Build from *anywhere.*' : 'Build with *builders.*'} id="details-h" lede={data.description} />
           <div className="hk-grid">
-            <div className="hk-card hk-card-signal"><span className="mono">Dates</span><strong>{date(data.starts_at, { day: 'numeric', month: 'short' })} — {date(data.ends_at, { day: 'numeric', month: 'short', year: 'numeric' })}</strong><p>Two weeks to find a problem, build a real product and show the world what you made.</p></div>
-            <div className="hk-card"><span className="mono">Format</span><strong>Online / WAT</strong><p>Join from wherever you build best. Teams, kickoff, mentors and demos happen online.</p></div>
+            <div className="hk-card hk-card-signal"><span className="mono">Dates</span><strong>{dateRange}</strong><p>Find a problem, build a real product and show the world what you made.</p></div>
+            <div className="hk-card"><span className="mono">Format</span><strong>{format} / WAT</strong><p>{data.format === 'online' ? 'Join from wherever you build best. Teams, kickoff, mentors and demos happen online.' : 'Build side by side with other builders, mentors and judges.'}</p></div>
             <div className="hk-card"><span className="mono">Prize pool</span><strong>$1,000</strong><p>One open track. Build anything meaningful and make the strongest case for your idea.</p></div>
           </div>
         </div>
@@ -47,7 +50,7 @@ export default function Hackathon({ event }) {
 
       <section className="sec" aria-labelledby="track-h">
         <div className="shell">
-          <SectionHead index="02" kicker="The challenge" title="One track. *Your call.*" id="track-h" lede="There is no narrow brief for Beta Edition. Pick a problem that matters and make something people can use." />
+          <SectionHead index="02" kicker="The challenge" title="Pick a problem *worth solving.*" id="track-h" lede="Pick a problem that matters and make something people can use." />
           <article className="hk-track"><div><span className="mono">01 / Open track</span><h2>{track.name}</h2></div><div><p>{track.description}</p><strong>{track.prize || '$1,000'}</strong></div></article>
         </div>
       </section>
@@ -55,8 +58,8 @@ export default function Hackathon({ event }) {
       <section className="fin hk-final" aria-labelledby="hk-final-h">
         <div className="shell">
           <Words as="h2" id="hk-final-h" className="fin-title" text="Ready to *build?*" />
-          <Reveal as="p" className="fin-copy">Registration is open from 7 to 20 December. Bring an idea, a skill or just the curiosity to start.</Reveal>
-          <Reveal delay={0.2}><Link className="btn btn-signal btn-lg" href="/register">Register for Beta Edition <span aria-hidden="true">&rarr;</span></Link></Reveal>
+          <Reveal as="p" className="fin-copy">Bring an idea, a skill or just the curiosity to start.</Reveal>
+          <Reveal delay={0.2}><Link className="btn btn-signal btn-lg" href="/register">Register for this hackathon <span aria-hidden="true">&rarr;</span></Link></Reveal>
         </div>
       </section>
     </main>
