@@ -4,9 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { Reveal, Words } from '../components/site/Motion.jsx';
-
-// Paste a Formspree, Tally or similar endpoint here once you have one (only works on your live site).
-const FORM_ENDPOINT = '';
+import { supabase } from '../../lib/supabase/browser.js';
 
 const STEPS = ['You', 'Format', 'Craft', 'Team', 'Confirm'];
 const FORMATS = [
@@ -22,7 +20,7 @@ const TEAMS = [
   { v: 'Prefer to build solo', d: 'Just me and my laptop.' },
 ];
 
-const EMPTY = { name: '', email: '', phone: '', format: 'Both', role: '', level: 'Intermediate', skills: '', team: 'Looking for a team', idea: '', agree: false };
+const EMPTY = { name: '', email: '', phone: '', format: 'Both', role: '', level: 'Intermediate', skills: '', team: 'Looking for a team', idea: '', agree: false, newsletter: false };
 
 function hash(str) {
   let h = 2166136261;
@@ -109,7 +107,7 @@ export default function Register() {
   const [dir, setDir] = useState(1);
   const [data, setData] = useState(EMPTY);
   const [error, setError] = useState('');
-  const [status, setStatus] = useState(null); // null | 'sent' | 'mail'
+  const [status, setStatus] = useState(null); // null | 'sent'
   const [busy, setBusy] = useState(false);
   const firstField = useRef(null);
   const set = (k) => (v) => setData((d) => ({ ...d, [k]: v && v.target ? (v.target.type === 'checkbox' ? v.target.checked : v.target.value) : v }));
@@ -125,8 +123,6 @@ export default function Register() {
     `Team: ${data.team}`,
     `Idea: ${data.idea || 'not given'}`,
   ].join('\n');
-  const mailHref = `mailto:hack@zura.com.ng?subject=${encodeURIComponent(`Zura Hack registration: ${data.name}`)}&body=${encodeURIComponent(summary)}`;
-
   function check(s) {
     if (s === 0) {
       if (!data.name.trim()) return 'Add your full name so we know who you are.';
@@ -152,16 +148,49 @@ export default function Register() {
     const msg = check(0) || check(4);
     if (msg) { setError(msg); return; }
     setError('');
-    if (!FORM_ENDPOINT) { setStatus('mail'); return; }
     setBusy(true);
     try {
-      const body = new FormData();
-      Object.entries(data).forEach(([k, v]) => body.append(k, String(v)));
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', body, headers: { Accept: 'application/json' } });
-      if (!r.ok) throw new Error();
+      const { data: event, error: eventError } = await supabase
+        .from('hackathons')
+        .select('id')
+        .in('status', ['published', 'registration_open'])
+        .order('starts_at', { ascending: true, nullsFirst: false })
+        .limit(1)
+        .maybeSingle();
+      if (eventError) throw eventError;
+      if (!event) {
+        setError('Registration is not open yet. Please check back soon.');
+        return;
+      }
+
+      const { error: registrationError } = await supabase.from('registrations').insert({
+        hackathon_id: event.id,
+        name: data.name.trim(),
+        email: data.email.trim().toLowerCase(),
+        phone: data.phone.trim() || null,
+        format: data.format,
+        role: data.role,
+        level: data.level,
+        skills: data.skills.trim() || null,
+        team_preference: data.team,
+        idea: data.idea.trim() || null,
+        newsletter_consent: data.newsletter,
+      });
+      if (registrationError) {
+        if (registrationError.code === '23505') throw new Error('That email is already registered for this hackathon.');
+        throw registrationError;
+      }
+
+      if (data.newsletter) {
+        const { error: newsletterError } = await supabase.from('newsletter_subscribers').insert({
+          email: data.email.trim().toLowerCase(),
+          name: data.name.trim(),
+        });
+        if (newsletterError && newsletterError.code !== '23505') console.warn('Newsletter signup failed:', newsletterError);
+      }
       setStatus('sent');
-    } catch {
-      setError('We could not send your details. Check your connection and try again, or email hack@zura.com.ng.');
+    } catch (submitError) {
+      setError(submitError.message || 'We could not save your registration. Check your connection and try again.');
     } finally {
       setBusy(false);
     }
@@ -260,6 +289,11 @@ export default function Register() {
                           <span className="ck-box" aria-hidden="true"></span>
                           <span>I agree to follow the <Link href="/code-of-conduct">Zura Hack code of conduct</Link>.</span>
                         </label>
+                        <label className="agree">
+                          <input type="checkbox" checked={data.newsletter} onChange={set('newsletter')} />
+                          <span className="ck-box" aria-hidden="true"></span>
+                          <span>Send me Zura Hack updates and future event news.</span>
+                        </label>
                       </>
                     )}
                   </motion.fieldset>
@@ -270,24 +304,16 @@ export default function Register() {
               <div className="rg-nav">
                 {step > 0 && <button type="button" className="btn btn-line" onClick={() => go(step - 1)}>&larr; Back</button>}
                 <button type="submit" className="btn btn-signal" disabled={busy}>
-                  {step < STEPS.length - 1 ? <>Continue <span aria-hidden="true">&rarr;</span></> : busy ? 'Sending…' : <>Register <span aria-hidden="true">&rarr;</span></>}
+                  {step < STEPS.length - 1 ? <>Continue <span aria-hidden="true">&rarr;</span></> : busy ? 'Saving…' : <>Register <span aria-hidden="true">&rarr;</span></>}
                 </button>
                 <span className="rg-enter mono" aria-hidden="true">or press Enter &#9166;</span>
               </div>
             </form>
           ) : (
             <motion.div className="rg-done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <p className="mono">{status === 'sent' ? 'Done' : 'One last step'}</p>
-              <h2>{status === 'sent' ? "You're on the list." : 'Send it our way.'}</h2>
-              {status === 'sent' ? (
-                <p>We&apos;ll email you as soon as registration opens.</p>
-              ) : (
-                <>
-                  <p>Send these details to <strong>hack@zura.com.ng</strong> to finish your registration. The button opens your email app with everything filled in. If it doesn&apos;t open, copy the details and email them yourself.</p>
-                  <a className="btn btn-signal" href={mailHref}>Open email app <span aria-hidden="true">&rarr;</span></a>
-                  <pre className="rg-summary mono">{summary}</pre>
-                </>
-              )}
+              <p className="mono">Registration received</p>
+              <h2>You&apos;re registered.</h2>
+              <p>We&apos;ve saved your details for the next Zura Hack. We&apos;ll send event updates to your email.</p>
             </motion.div>
           )}
         </div>
