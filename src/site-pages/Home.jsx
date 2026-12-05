@@ -27,7 +27,7 @@ const WHO = [
 ];
 
 const JOURNEY = [
-  { title: 'Join the waitlist', photo: 'laptops', body: "Get on the list so you're first to know when registration opens.", room: 'Pick a format', online: 'Or sign up for both' },
+  { title: 'Register', photo: 'laptops', body: "Save your spot and be first to know when the next hackathon opens.", room: 'Pick a format', online: 'Or sign up for both' },
   { title: 'Register and form a team', photo: 'team', body: 'Sign up solo or with friends. Solo hackers get matched with a team.', room: 'Meet at the venue', online: 'Match in the community' },
   { title: 'Kickoff', photo: 'crowd', body: 'Meet the mentors, hear from sponsors and get the tracks and rules.', room: 'On stage', online: 'On the stream' },
   { title: 'Build', photo: 'hacking', body: 'Heads down. Mentors check in with every team to help you get unstuck.', room: 'Mentors at your table', online: 'Mentors on call' },
@@ -43,13 +43,13 @@ const CRITERIA = [
 ];
 
 const FAQ = [
-  { q: 'Is Zura Hack in person or online?', a: 'Both. We run in-person hackathons and online editions. Pick the one that suits you when you join the waitlist, or sign up for both.' },
+  { q: 'Is Zura Hack in person or online?', a: 'Both. We run in-person hackathons and online editions. Pick the one that suits you when you register, or sign up for both.' },
   { q: 'Who can join?', a: 'Anyone who builds or wants to: developers, designers, founders and students. Beginners are welcome.' },
   { q: 'Do I need a team?', a: 'No. Come with a team or find one. We help solo hackers find teammates at the venue and in our online community.' },
   { q: 'How do online hackathons work?', a: 'You build from wherever you are. Kickoff and workshops are streamed, mentors hold office hours on call, and you submit your project with a live or recorded demo.' },
   { q: "I'm a beginner. Should I still come?", a: 'Yes. Mentors will be around to help, and joining a team with mixed experience is one of the fastest ways to learn.' },
   { q: 'Can I start building before the event?', a: 'Come with ideas, sketches and research, but write your project during the hackathon so every team starts on equal ground.' },
-  { q: 'When and where is it?', a: "We're announcing dates and the venue soon. Join the waitlist and follow @zura_hack on X so you don't miss it." },
+  { q: 'When and where is it?', a: "We're announcing dates and the venue soon. Register early and follow @zura_hack on X so you don't miss it." },
   { q: 'How can my company get involved?', a: 'Email hack@zura.com.ng. We offer headline, track and community partnerships, plus mentoring and speaking slots.' },
 ];
 
@@ -558,11 +558,11 @@ export default function Home() {
       <section className="fin" aria-labelledby="fin-h">
         <div className="shell">
           <Words as="h2" id="fin-h" className="fin-title" text="Ready to *build?*" />
-          <Reveal as="p" className="fin-copy" delay={0.2}>Spots will be limited. Get on the waitlist and be first to know when registration opens.</Reveal>
+          <Reveal as="p" className="fin-copy" delay={0.2}>Spots will be limited. Register early and be first to know when the next hackathon opens.</Reveal>
           <Reveal className="fin-actions" delay={0.3}>
             <Magnetic strength={0.45}>
               <Link href="/register" className="orb" data-cursor="Join">
-                <span>Join the<br />waitlist</span>
+                <span>Register<br />now</span>
               </Link>
             </Magnetic>
             <a className="btn btn-line" href="https://x.com/zura_hack" target="_blank" rel="noopener">Follow @zura_hack</a>

@@ -22,7 +22,7 @@ export default function Footer() {
               <dl className="ftr-status-list">
                 <div><dt className="mono">Formats</dt><dd>In-person + online</dd></div>
                 <div><dt className="mono">Open to</dt><dd>Devs, designers, founders</dd></div>
-                <div><dt className="mono">Waitlist</dt><dd>Open now</dd></div>
+                <div><dt className="mono">Registration</dt><dd>Open now</dd></div>
               </dl>
             </div>
           </div>
