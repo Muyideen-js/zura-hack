@@ -1,20 +1,20 @@
 import { createClient } from '@supabase/supabase-js';
-import Hackathon from '../../src/site-pages/Hackathon.jsx';
+import Hackathons from '../../src/site-pages/Hackathons.jsx';
 
 export const revalidate = 60;
 
 export const metadata = {
-  title: 'Zura Hack: Beta Edition',
-  description: 'Join Zura Hack: Beta Edition, an online hackathon for builders everywhere.',
+  title: 'Hackathons',
+  description: 'Explore upcoming and past Zura Hack hackathons.',
 };
 
 export default async function Page() {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
-  const { data: event } = await supabase
+  const { data: events } = await supabase
     .from('hackathons')
-    .select('*, tracks!tracks_hackathon_id_fkey(*)')
-    .eq('slug', 'beta-edition')
-    .maybeSingle();
+    .select('id,slug,name,summary,status,format,timezone,starts_at,ends_at,registration_opens_at,registration_closes_at')
+    .neq('status', 'draft')
+    .order('starts_at', { ascending: true });
 
-  return <Hackathon event={event} />;
+  return <Hackathons events={events || []} />;
 }
