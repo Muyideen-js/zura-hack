@@ -193,3 +193,6 @@ create policy "Anyone can register for a non-draft hackathon"
 
 create policy "Users can view their own registrations"
   on public.registrations for select using (auth.uid() = user_id);
+
+create policy "Anyone can subscribe to the newsletter"
+  on public.newsletter_subscribers for insert with check (true);
