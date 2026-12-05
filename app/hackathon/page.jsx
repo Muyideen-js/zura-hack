@@ -12,7 +12,7 @@ export default async function Page() {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const { data: event } = await supabase
     .from('hackathons')
-    .select('*, tracks(*)')
+    .select('*, tracks!tracks_hackathon_id_fkey(*)')
     .eq('slug', 'beta-edition')
     .maybeSingle();
 
