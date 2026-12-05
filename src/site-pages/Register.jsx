@@ -125,7 +125,7 @@ export default function Register() {
     `Team: ${data.team}`,
     `Idea: ${data.idea || 'not given'}`,
   ].join('\n');
-  const mailHref = `mailto:hack@zura.com.ng?subject=${encodeURIComponent(`Zura Hack waitlist: ${data.name}`)}&body=${encodeURIComponent(summary)}`;
+  const mailHref = `mailto:hack@zura.com.ng?subject=${encodeURIComponent(`Zura Hack registration: ${data.name}`)}&body=${encodeURIComponent(summary)}`;
 
   function check(s) {
     if (s === 0) {
@@ -179,7 +179,7 @@ export default function Register() {
         <div className="rg-left">
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Register</span></Reveal>
           <Words now as="h1" className="rg-title" text="Get your *hacker pass.*" />
-          <Reveal now as="p" className="rg-lede" delay={0.2}>Registration opens soon. Join the waitlist and you&apos;ll be first to know when spots open, in the room or online.</Reveal>
+          <Reveal now as="p" className="rg-lede" delay={0.2}>Register your interest and you&apos;ll be first to know when spots open, in the room or online.</Reveal>
 
           {!status ? (
             <form className="rg-form" noValidate onSubmit={submit}>
@@ -270,7 +270,7 @@ export default function Register() {
               <div className="rg-nav">
                 {step > 0 && <button type="button" className="btn btn-line" onClick={() => go(step - 1)}>&larr; Back</button>}
                 <button type="submit" className="btn btn-signal" disabled={busy}>
-                  {step < STEPS.length - 1 ? <>Continue <span aria-hidden="true">&rarr;</span></> : busy ? 'Sending…' : <>Join the waitlist <span aria-hidden="true">&rarr;</span></>}
+                  {step < STEPS.length - 1 ? <>Continue <span aria-hidden="true">&rarr;</span></> : busy ? 'Sending…' : <>Register <span aria-hidden="true">&rarr;</span></>}
                 </button>
                 <span className="rg-enter mono" aria-hidden="true">or press Enter &#9166;</span>
               </div>
@@ -283,7 +283,7 @@ export default function Register() {
                 <p>We&apos;ll email you as soon as registration opens.</p>
               ) : (
                 <>
-                  <p>Send these details to <strong>hack@zura.com.ng</strong> to finish joining the waitlist. The button opens your email app with everything filled in. If it doesn&apos;t open, copy the details and email them yourself.</p>
+                  <p>Send these details to <strong>hack@zura.com.ng</strong> to finish your registration. The button opens your email app with everything filled in. If it doesn&apos;t open, copy the details and email them yourself.</p>
                   <a className="btn btn-signal" href={mailHref}>Open email app <span aria-hidden="true">&rarr;</span></a>
                   <pre className="rg-summary mono">{summary}</pre>
                 </>
