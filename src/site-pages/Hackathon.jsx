@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Reveal, SectionHead, Words } from '../components/site/Motion.jsx';
+import { EventCountdown, RegistrationStatus } from '../components/site/EventCountdown.jsx';
 
 const fallback = {
   summary: 'An online hackathon for builders everywhere.',
@@ -17,8 +18,6 @@ function date(value, options = {}) {
 export default function Hackathon({ event }) {
   const data = event || fallback;
   const track = data.tracks?.[0] || fallback.tracks[0];
-  const open = data.status === 'registration_open' || data.status === 'published';
-
   return (
     <main id="main">
       <section className="ph hk-hero">
@@ -27,8 +26,9 @@ export default function Hackathon({ event }) {
           <Words now as="h1" className="ph-title" text="Zura Hack: *Beta Edition.*" />
           <Reveal now as="p" className="ph-lede" delay={0.2}>{data.summary}</Reveal>
           <Reveal now className="hk-meta mono" delay={0.3}><span>Online</span><span>07–20 Dec 2026</span><span>WAT</span></Reveal>
+          <EventCountdown startsAt={data.starts_at} endsAt={data.ends_at} />
           <Reveal now className="row-gap" delay={0.4}>
-            {open && <Link className="btn btn-signal btn-lg" href="/register">Register <span aria-hidden="true">&rarr;</span></Link>}
+            <RegistrationStatus opensAt={data.registration_opens_at} closesAt={data.registration_closes_at} />
             <a className="btn btn-line btn-lg" href="#details">Explore the event</a>
           </Reveal>
         </div>
