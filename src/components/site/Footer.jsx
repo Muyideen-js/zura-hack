@@ -12,7 +12,7 @@ export default function Footer() {
               <p className="ftr-kicker mono">Got an idea in the group chat?</p>
               <h2 className="ftr-title">Build it <span>with us.</span></h2>
               <div className="row-gap">
-                <Link href="/register" className="btn btn-signal">Join the waitlist <span aria-hidden="true">&rarr;</span></Link>
+                <Link href="/register" className="btn btn-signal">Register <span aria-hidden="true">&rarr;</span></Link>
                 <Link href="/sponsors" className="btn btn-line">Partner with us</Link>
               </div>
             </div>

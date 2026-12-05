@@ -105,7 +105,7 @@ function Hero() {
           </Reveal>
           <Reveal now className="hh-cta" delay={1.25}>
             <Magnetic>
-              <Link href="/register" className="btn btn-signal btn-lg" data-cursor="Go">Join the waitlist <span aria-hidden="true">&rarr;</span></Link>
+              <Link href="/register" className="btn btn-signal btn-lg" data-cursor="Go">Register <span aria-hidden="true">&rarr;</span></Link>
             </Magnetic>
             <Link href="/sponsors" className="btn btn-line btn-lg">Partner with us</Link>
           </Reveal>

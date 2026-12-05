@@ -42,7 +42,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="hdr-actions">
-            <Link href="/register" className="btn btn-signal btn-sm">Join the waitlist</Link>
+            <Link href="/register" className="btn btn-signal btn-sm">Register</Link>
             <button type="button" className="menu-btn mono" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
               <span className="menu-lines" aria-hidden="true"><i></i><i></i></span>
               {open ? 'Close' : 'Menu'}
