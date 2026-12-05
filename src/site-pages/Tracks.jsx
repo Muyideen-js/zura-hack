@@ -290,7 +290,7 @@ export default function Tracks() {
         <div className="shell split">
           <div>
             <SectionHead index="05" kicker="Submitting" title="What to *hand in.*" id="su-h" lede="Have these ready before the deadline. Full submission steps are shared at kickoff." align="stack" />
-            <Reveal delay={0.2}><Link href="/register" className="btn btn-signal">Join the waitlist <span aria-hidden="true">&rarr;</span></Link></Reveal>
+            <Reveal delay={0.2}><Link href="/register" className="btn btn-signal">Register <span aria-hidden="true">&rarr;</span></Link></Reveal>
           </div>
           <Checklist />
         </div>
