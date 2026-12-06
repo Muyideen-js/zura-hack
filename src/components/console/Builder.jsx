@@ -16,7 +16,8 @@ const FIELDS = [
   ['tagline', 'One-liner', 'A sentence on what it does.'],
   ['description', 'Write-up', 'The problem, the solution and how they built it.'],
   ['repo', 'Code repository', 'GitHub, GitLab or similar link.'],
-  ['video', 'Demo video', 'A link to a recorded walkthrough.'],
+  ['x_post', 'Demo post on X', 'Teams post their demo video on X with your hashtag, tag your account and paste the post link. Checked when they submit.'],
+  ['video', 'Video link', 'A video link somewhere else (YouTube, Loom…).'],
   ['demo', 'Live link', 'Where judges can try the product.'],
 ];
 
@@ -46,8 +47,8 @@ function blank() {
     format: 'online', venue_name: '', venue_address: '', timezone: 'Africa/Lagos',
     registration_opens_at: '', registration_closes_at: '', starts_at: '', submission_closes_at: '', ends_at: '',
     min_team_size: 1, max_team_size: 4,
-    submission_fields: { tagline: 'required', description: 'required', repo: 'required', video: 'required', demo: 'optional' },
-    video_max_minutes: '2', submission_note: '',
+    submission_fields: { tagline: 'required', description: 'required', repo: 'required', video: 'off', demo: 'optional', x_post: 'required' },
+    video_max_minutes: '2', submission_note: '', x_hashtag: 'zurahack', x_handle: 'zura_hack',
     tracks: [{ name: 'Open Build', description: 'Build anything that solves a real problem.', prize: '' }],
     criteria: DEFAULT_CRITERIA, rules: DEFAULT_RULES, faqs: [],
   };
@@ -62,7 +63,10 @@ function fromEvent(h) {
     ...Object.fromEntries(DATE_KEYS.map((k) => [k, toInput(h[k], tz)])),
     min_team_size: h.min_team_size ?? 1,
     max_team_size: h.max_team_size ?? 4,
-    submission_fields: { ...blank().submission_fields, ...(h.submission_fields || {}) },
+    // Events saved before the X field existed don't have it switched on.
+    submission_fields: { ...blank().submission_fields, x_post: 'off', ...(h.submission_fields || {}) },
+    x_hashtag: h.x_hashtag || 'zurahack',
+    x_handle: h.x_handle || 'zura_hack',
     video_max_minutes: h.video_max_minutes == null ? '' : String(h.video_max_minutes),
     tracks: (h.tracks || []).map((t) => ({ id: t.id, name: t.name, description: t.description || '', prize: t.prize || '' })),
     criteria: (h.criteria || []).map((c) => ({ id: c.id, name: c.name, description: c.description || '', weight: Number(c.weight) })),
@@ -206,6 +210,7 @@ export default function Builder({ event, onSaved, onDirty }) {
   const ready = checks.every((c) => !c.need || c.ok);
   const isDraft = form.status === 'draft';
   const scored = !!event?.scored;
+  const hasVideo = form.submission_fields.video !== 'off' || form.submission_fields.x_post !== 'off';
   const totalWeight = form.criteria.reduce((s, c) => s + (Number(c.weight) || 0), 0);
 
   async function save(publish) {
@@ -214,7 +219,7 @@ export default function Builder({ event, onSaved, onDirty }) {
       ...form,
       ...iso,
       status: publish && isDraft ? 'published' : form.status,
-      video_max_minutes: form.submission_fields.video === 'off' ? '' : form.video_max_minutes,
+      video_max_minutes: hasVideo ? form.video_max_minutes : '',
       tracks: form.tracks,
       criteria: scored ? undefined : form.criteria.map((c) => ({ ...c, weight: Number(c.weight) })),
     };
@@ -324,13 +329,23 @@ export default function Builder({ event, onSaved, onDirty }) {
             ))}
           </ul>
           <div className="cs-grid">
-            {form.submission_fields.video !== 'off' && (
+            {form.submission_fields.x_post !== 'off' && (
+              <>
+                <Field id="b-tag" label="X hashtag" hint="the post must include it">
+                  <div className="cs-affix"><span className="mono">#</span><input id="b-tag" className="cs-input" value={form.x_hashtag} onChange={(e) => set('x_hashtag')(e.target.value.replace(/[^A-Za-z0-9_]/g, '').toLowerCase().slice(0, 40))} /></div>
+                </Field>
+                <Field id="b-handle" label="X account to tag" hint="the post must tag it">
+                  <div className="cs-affix"><span className="mono">@</span><input id="b-handle" className="cs-input" value={form.x_handle} onChange={(e) => set('x_handle')(e.target.value.replace(/[^A-Za-z0-9_]/g, '').slice(0, 15))} /></div>
+                </Field>
+              </>
+            )}
+            {hasVideo && (
               <Field id="b-video" label="Video length limit" hint="minutes, blank for none">
                 <input id="b-video" className="cs-input" inputMode="numeric" placeholder="No limit" value={form.video_max_minutes} onChange={(e) => set('video_max_minutes')(e.target.value.replace(/\D/g, '').slice(0, 2))} />
               </Field>
             )}
             <Field id="b-note" label="Instructions for teams" hint="optional, shown above the form" wide>
-              <textarea id="b-note" className="cs-input" rows={3} placeholder="E.g. Make your repo public. Upload the video to YouTube as unlisted." value={form.submission_note} onChange={set('submission_note')} />
+              <textarea id="b-note" className="cs-input" rows={3} placeholder="E.g. Make your repo public so judges can open it." value={form.submission_note} onChange={set('submission_note')} />
             </Field>
           </div>
         </Section>

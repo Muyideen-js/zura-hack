@@ -33,6 +33,7 @@ export default function EntryPanel({ event }) {
   const { loading, user, profile, onboarded } = useParticipant();
   const [registration, setRegistration] = useState(undefined); // undefined = not checked yet
   const [form, setForm] = useState({ team: 'Looking for a team', format: 'Online', idea: '', agree: false });
+  const [team, setTeam] = useState(null); // the team they're actually in, once they're registered
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const here = `/hackathon/${event.slug}`;
@@ -53,6 +54,16 @@ export default function EntryPanel({ event }) {
     })();
     return () => { live = false; };
   }, [loading, user, event.id]);
+
+  useEffect(() => {
+    if (!registration) { setTeam(null); return undefined; }
+    let live = true;
+    supabase.rpc('my_dashboard').then(({ data }) => {
+      const ev = data?.events?.find((x) => x.slug === event.slug);
+      if (live) setTeam(ev?.team_name ? { name: ev.team_name, members: ev.members, cap: ev.max_team_size } : null);
+    });
+    return () => { live = false; };
+  }, [registration, event.slug]);
 
   async function join(e) {
     e.preventDefault();
@@ -164,9 +175,9 @@ export default function EntryPanel({ event }) {
             <div className="entry-joined">
               <HackerPass
                 stamped="sent"
-                data={{ event: event.name, name: profile?.display_name, email: user.email, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: registration.team_preference, format: registration.format }}
+                data={{ event: event.name, name: profile?.display_name, email: user.email, handle: profile?.username, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: team ? `${team.name} · ${team.members}/${team.cap}` : 'None yet', format: registration.format }}
               />
-              <p className="mono entry-k">You&apos;re registered. Form your team and submit from your workspace.</p>
+              <p className="mono entry-k">{team ? `You're in team ${team.name}. Build and submit from your workspace.` : "You're registered. Form your team and submit from your workspace."}</p>
               <Link className="btn btn-signal" href={`/dashboard/${event.slug}`}>Open your workspace <span aria-hidden="true">&rarr;</span></Link>
             </div>
           )}

@@ -31,7 +31,7 @@ const JOURNEY = [
   { title: 'Form a team', photo: 'team', body: 'Come with friends or get matched.', room: 'Meet at the venue', online: 'Match in the community' },
   { title: 'Kickoff', photo: 'crowd', body: 'Meet mentors and get the tracks and rules.', room: 'On stage', online: 'On the stream' },
   { title: 'Build', photo: 'hacking', body: 'Heads down. Mentors help you get unstuck.', room: 'Mentors at your table', online: 'Mentors on call' },
-  { title: 'Demo and judging', photo: 'founder', body: 'Show the judges what works.', room: 'Live on stage', online: 'Live demo or video' },
+  { title: 'Demo and judging', photo: 'founder', body: 'Show the judges what works.', room: 'Live on stage', online: 'Demo video on X' },
   { title: 'Awards', photo: 'stage', body: 'Winners announced. Prizes go out.', room: 'In the room', online: 'Streamed to everyone' },
 ];
 
@@ -188,7 +188,7 @@ function Formats() {
     {
       key: 'online', n: '02', tag: 'Online', title: 'From anywhere',
       body: "Join from your city and ship on your own setup.",
-      list: ['Mentor office hours on call', 'Kickoff and workshops streamed live', 'Team matching in the community', 'Submit a live demo or a video'],
+      list: ['Mentor office hours on call', 'Kickoff and workshops streamed live', 'Team matching in the community', 'Post your demo on X with #zurahack'],
     },
   ];
   return (

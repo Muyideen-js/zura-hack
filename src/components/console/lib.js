@@ -89,7 +89,11 @@ export const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-
 export function csv(rows) {
   if (!rows.length) return '';
   const cols = Object.keys(rows[0]);
-  const cell = (v) => `"${String(Array.isArray(v) ? v.join('; ') : v ?? '').replace(/"/g, '""')}"`;
+  // Values starting with = + - @ are prefixed so spreadsheets don't run them as formulas.
+  const cell = (v) => {
+    const t = String(Array.isArray(v) ? v.join('; ') : v ?? '');
+    return `"${(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`;
+  };
   return [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n');
 }
 

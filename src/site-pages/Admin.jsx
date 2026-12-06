@@ -9,7 +9,9 @@ import { useParticipant } from '../hooks/useParticipant.js';
 import { call, range } from '../components/console/lib.js';
 import Builder from '../components/console/Builder.jsx';
 import { Events, Judges, Overview, PanelHead, Participants, Results, StatusPill } from '../components/console/Panels.jsx';
+import { Emails, Home, People, Staff } from '../components/console/Site.jsx';
 
+const SITE_VIEWS = [['home', 'Home'], ['people', 'People'], ['emails', 'Emails'], ['staff', 'Staff']];
 const EVENT_VIEWS = [['overview', 'Overview'], ['setup', 'Setup'], ['participants', 'Participants'], ['judges', 'Judges'], ['results', 'Results']];
 const fade = { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.25, ease: [0.2, 0.7, 0.2, 1] } };
 
@@ -24,7 +26,8 @@ export default function Admin() {
   const [staff, setStaff] = useState(null);
   const [events, setEvents] = useState(null);
   const [id, setId] = useState('');
-  const [view, setView] = useState('events');
+  const [view, setView] = useState('home');
+  const [peopleTab, setPeopleTab] = useState('accounts');
   const [ov, setOv] = useState(null);
   const [error, setError] = useState('');
   const [menu, setMenu] = useState(false);
@@ -54,6 +57,7 @@ export default function Admin() {
       loadEvents().then((list) => {
         const u = start.current || { id: '', view: '' };
         if (u.id === 'new') { setId(''); setView('new'); }
+        else if (!u.id && (u.view === 'events' || SITE_VIEWS.some(([k]) => k === u.view))) setView(u.view);
         else if (u.id && list.some((e) => e.id === u.id)) { setId(u.id); setView(EVENT_VIEWS.some(([k]) => k === u.view) ? u.view : 'overview'); }
       }).catch((e) => setError(e.message));
     });
@@ -70,11 +74,12 @@ export default function Admin() {
   // Keep the address bar in step so a refresh lands on the same screen.
   useEffect(() => {
     if (!staff || events === null) return;
-    const q = view === 'events' ? '' : view === 'new' ? '?e=new' : `?e=${id}&v=${view}`;
+    const q = view === 'home' ? '' : view === 'new' ? '?e=new' : view === 'events' || SITE_VIEWS.some(([k]) => k === view) ? `?v=${view}` : `?e=${id}&v=${view}`;
     window.history.replaceState(null, '', `/admin${q}`);
   }, [staff, events, id, view]);
 
   function go(nextId, nextView) {
+    if (nextView.startsWith('people:')) { setPeopleTab(nextView.split(':')[1]); nextView = 'people'; } else if (nextView === 'people') setPeopleTab('accounts');
     if (dirty.current && !window.confirm('You have unsaved changes. Leave without saving?')) return;
     dirty.current = false;
     setId(nextId); setView(nextView); setMenu(false); setError('');
@@ -100,7 +105,11 @@ export default function Admin() {
   const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
   let body;
-  if (view === 'events') {
+  if (view === 'home') body = <Home name={name} goto={(v) => go('', v)} openEvent={(e) => go(e, 'overview')} />;
+  else if (view === 'people') body = <People key={peopleTab} initialTab={peopleTab} />;
+  else if (view === 'emails') body = <Emails />;
+  else if (view === 'staff') body = <Staff />;
+  else if (view === 'events') {
     body = <Events events={events} onOpen={(e) => go(e, 'overview')} onNew={() => go('', 'new')} onChanged={async (newId) => { await loadEvents(); if (newId) go(newId, 'setup'); }} />;
   } else if (view === 'new' || view === 'setup') {
     body = (
@@ -130,22 +139,30 @@ export default function Admin() {
   return (
     <div className={`cs${menu ? ' cs-menu-open' : ''}`}>
       <div className="cs-topbar">
-        <button type="button" className="cs-brand" onClick={() => go('', 'events')}>Zura Hack <span className="mono">Console</span></button>
+        <button type="button" className="cs-brand" onClick={() => go('', 'home')}>Zura Hack <span className="mono">Console</span></button>
         <button type="button" className="cs-burger mono" aria-expanded={menu} aria-controls="cs-side" onClick={() => setMenu((m) => !m)}>{menu ? 'Close' : 'Menu'}</button>
       </div>
 
       <aside id="cs-side" className="cs-side" aria-label="Console">
-        <button type="button" className="cs-brand desk" onClick={() => go('', 'events')}>Zura Hack <span className="mono">Console</span></button>
+        <button type="button" className="cs-brand desk" onClick={() => go('', 'home')}>Zura Hack <span className="mono">Console</span></button>
 
-        <nav className="cs-nav" aria-label="Console sections">
-          <button type="button" className={view === 'events' ? 'on' : ''} onClick={() => go('', 'events')}>All hackathons<span className="mono">{events.length}</span></button>
+        <nav className="cs-nav" aria-label="Site">
+          <p className="cs-nav-h mono">Zura Hack</p>
+          {SITE_VIEWS.map(([k, l]) => (
+            <button key={k} type="button" className={view === k ? 'on' : ''} aria-current={view === k ? 'page' : undefined} onClick={() => go('', k)}>{l}</button>
+          ))}
+        </nav>
+
+        <nav className="cs-nav" aria-label="Hackathons">
+          <p className="cs-nav-h mono">Hackathons</p>
+          <button type="button" className={view === 'events' ? 'on' : ''} aria-current={view === 'events' ? 'page' : undefined} onClick={() => go('', 'events')}>All hackathons<span className="mono">{events.length}</span></button>
           <button type="button" className={view === 'new' ? 'on' : ''} onClick={() => go('', 'new')}>+ Host a hackathon</button>
         </nav>
 
         {events.length > 0 && (
           <div className="cs-switch">
             <label className="mono" htmlFor="cs-event">Event</label>
-            <select id="cs-event" className="cs-input" value={h?.id || ''} onChange={(e) => e.target.value && go(e.target.value, view === 'events' || view === 'new' ? 'overview' : view)}>
+            <select id="cs-event" className="cs-input" value={h?.id || ''} onChange={(e) => e.target.value && go(e.target.value, EVENT_VIEWS.some(([k]) => k === view) ? view : 'overview')}>
               <option value="">Choose a hackathon</option>
               {events.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
             </select>

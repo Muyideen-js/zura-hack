@@ -1401,10 +1401,10 @@ input[type="datetime-local"].cs-input { color-scheme: dark; }
 .cs-add:hover { border-color: var(--signal); color: var(--signal); }
 .cs-fields { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
 .cs-fields li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 14px; background: var(--ink); }
-.cs-fields li > div { display: grid; gap: 3px; }
+.cs-fields li > div:first-child { display: grid; gap: 3px; flex: 1 1 260px; }
 .cs-fields li > div span { color: var(--dim); font-size: .82rem; }
 .cs-fixed { color: var(--dim); padding: 9px 14px; border: 1px solid var(--rule); }
-.cs-fields .cs-seg { flex-wrap: nowrap; flex-shrink: 0; }
+.cs-fields .cs-seg { display: inline-flex; flex-wrap: nowrap; flex-shrink: 0; }
 .cs-fields .cs-seg button { padding: 8px 12px; }
 .cs-sub { color: var(--dim); padding-top: 6px; }
 .cs-rail { position: sticky; top: 24px; }
@@ -1453,3 +1453,45 @@ input[type="datetime-local"].cs-input { color-scheme: dark; }
   .cs-award { grid-template-columns: 1fr 1fr; }
   .cs-board li { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
+
+/* Console: site-wide screens and X posts */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cs-nav-h { padding: 0 10px 6px; color: var(--dim); font-size: .6rem; }
+.cs-nav + .cs-nav { padding-top: 14px; border-top: 1px solid var(--rule); }
+.cs-tile-sub { color: var(--dim); font-size: .6rem; text-transform: none; }
+.cs-tabs { margin-bottom: 16px; }
+.cs-sub.mono, .cs-list li .mono { text-transform: none; }
+.cs-sub { display: block; margin-top: 3px; color: var(--dim); font-size: .72rem; white-space: normal; }
+.cs-table td .cs-sub.mono { font-size: .66rem; }
+.cs-table tr.open { background: var(--ink-2); }
+.cs-detail td { background: var(--ink-2); white-space: normal; }
+.cs-detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px 24px; margin: 0; }
+.cs-detail dt { color: var(--dim); font-size: .6rem; }
+.cs-detail dd { margin: 4px 0 0; }
+.cs-mailbar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 16px; }
+.cs-mailbar > h2 { margin: 0; }
+.cs-mailbar .cs-mail { flex: 1 1 320px; margin: 0; }
+.cs-mailstate { display: inline-block; padding: 3px 7px; border: 1px solid var(--rule-2); font-size: .6rem; }
+.cs-mailstate.sent { border-color: var(--signal); color: var(--signal); }
+.cs-mailstate.failed { border-color: #ff8a7a; color: #ff8a7a; }
+.cs-table td .cs-link { margin-top: 4px; font-size: .8rem; }
+.cs-role { padding: 4px 8px; border: 1px solid var(--rule-2); }
+.cs-list li .cs-you, .cs-you { margin-left: 8px; color: var(--signal-ink); padding: 2px 6px; background: var(--signal); color: var(--signal-ink); font-style: normal; font-size: .56rem; }
+.cs-main > div > .cs-box + .cs-box { margin-top: 16px; }
+.cs-affix { display: flex; align-items: stretch; border: 1px solid var(--rule-2); background: var(--ink); }
+.cs-affix:focus-within { border-color: var(--signal); }
+.cs-affix > span { display: grid; place-items: center; padding: 0 0 0 12px; color: var(--dim); }
+.cs-affix .cs-input { border: 0; padding-left: 4px; }
+.cs-xcheck { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: .62rem; }
+.cs-xcheck.ok { color: var(--signal); }
+.cs-xcheck.bad { color: #ff8a7a; }
+.cs-xcheck button { padding: 0; background: none; border: 0; color: var(--mute); font: inherit; text-decoration: underline; cursor: pointer; }
+.cs-xcheck button:hover { color: var(--paper); }
+.ws-x-steps { display: grid; gap: 6px; margin: 4px 0 10px; padding: 12px 14px; border: 1px solid var(--rule); background: var(--ink-2); color: var(--mute); font-size: .92rem; list-style: none; }
+.ws-x-steps li { display: flex; gap: 10px; }
+.ws-x-steps .mono { color: var(--signal); font-size: .66rem; padding-top: 3px; }
+.ws-x-steps strong { color: var(--paper); font-weight: 600; }
+.ws-x-open { display: inline-flex; justify-self: start; margin-bottom: 10px; }
+.ws-x-state.ok { color: var(--signal); }
+.ws-x-state.bad { color: #ff8a7a; }
+#p-x-help { margin-top: 6px; font-size: .7rem; }
