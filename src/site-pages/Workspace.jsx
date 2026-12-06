@@ -29,6 +29,16 @@ function Copy({ text, label }) {
 
 /* ------------------------------ team ------------------------------ */
 
+const cap = (ws) => ws.hackathon.max_team_size || 4;
+const minSize = (ws) => ws.hackathon.min_team_size || 1;
+
+function teamRule(ws) {
+  const max = cap(ws); const min = minSize(ws);
+  if (max === 1) return 'This hackathon is solo only. Create your one-person team to start.';
+  if (min === 1) return `Build with up to ${max - 1} teammate${max - 1 === 1 ? '' : 's'}, or go solo as a team of one.`;
+  return `Teams need ${min}${max > min ? ` to ${max}` : ''} members to submit. Create a team or join one.`;
+}
+
 function NoTeam({ ws, me, onChange }) {
   const [tab, setTab] = useState('create');
   const [name, setName] = useState('');
@@ -57,7 +67,7 @@ function NoTeam({ ws, me, onChange }) {
   const tabs = [['create', 'Create'], ['join', 'Join with code'], ['open', 'Open teams']];
   return (
     <>
-      <p className="ws-lede">Build with up to 3 teammates, or go solo as a team of one.</p>
+      <p className="ws-lede">{teamRule(ws)}</p>
       <div className="ws-tabs" role="tablist" aria-label="Team options">
         {tabs.map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setError(''); }}>{l}</button>
@@ -78,7 +88,7 @@ function NoTeam({ ws, me, onChange }) {
               </label>
               <div className="row-gap">
                 <button className="btn btn-signal" type="submit" disabled={busy}>{busy ? 'Creating…' : 'Create team'} <span aria-hidden="true">&rarr;</span></button>
-                <button className="btn btn-line" type="button" disabled={busy} onClick={() => run('create_team', { p_hackathon: ws.hackathon.id, p_name: `${(me || 'Solo').split(' ')[0]}'s team`, p_open: false })}>Go solo</button>
+                {minSize(ws) === 1 && <button className="btn btn-line" type="button" disabled={busy} onClick={() => run('create_team', { p_hackathon: ws.hackathon.id, p_name: `${(me || 'Solo').split(' ')[0]}'s team`, p_open: false })}>Go solo</button>}
               </div>
             </form>
           )}
@@ -97,7 +107,7 @@ function NoTeam({ ws, me, onChange }) {
                 <ul>
                   {teams.map((t) => (
                     <li key={t.id}>
-                      <div><strong>{t.name}</strong><span className="mono">{t.members}/4 · {t.crafts?.join(', ') || 'Builders'}</span></div>
+                      <div><strong>{t.name}</strong><span className="mono">{t.members}/{cap(ws)} · {t.crafts?.join(', ') || 'Builders'}</span></div>
                       <button type="button" className="btn btn-signal btn-sm" disabled={busy} onClick={() => run('join_open_team', { p_team: t.id })}>Join</button>
                     </li>
                   ))}
@@ -135,7 +145,7 @@ function TeamView({ ws, onChange }) {
     <>
       <div className="ws-team-head">
         <h3>{team.name}</h3>
-        <span className="mono ws-dim">{team.members.length}/4 · {team.is_open ? 'Open to new members' : 'Invite only'}</span>
+        <span className="mono ws-dim">{team.members.length}/{cap(ws)} · {team.is_open ? 'Open to new members' : 'Invite only'}</span>
       </div>
 
       <ul className="ws-members">
@@ -151,7 +161,10 @@ function TeamView({ ws, onChange }) {
         ))}
       </ul>
 
-      {!locked && team.members.length < 4 && (
+      {!locked && team.members.length < minSize(ws) && (
+        <p className="ws-warn mono">Add {minSize(ws) - team.members.length} more member{minSize(ws) - team.members.length === 1 ? '' : 's'} to submit.</p>
+      )}
+      {!locked && team.members.length < cap(ws) && (
         <div className="ws-invite">
           <span className="mono">Invite teammates</span>
           <code>{team.invite_code}</code>
@@ -221,6 +234,10 @@ function ProjectPanel({ ws, now, onChange }) {
   const submitted = project && ['submitted', 'under_review', 'winner'].includes(project.status);
   const beforeKickoff = now !== null && ws.hackathon.starts_at && now < new Date(ws.hackathon.starts_at).getTime();
   const set = (k) => (e) => { setSaved(''); setForm((f) => ({ ...f, [k]: e.target.value })); };
+  const fields = ws.hackathon.fields || { tagline: 'required', description: 'required', repo: 'required', video: 'required', demo: 'optional' };
+  const show = (k) => fields[k] !== 'off';
+  const opt = (k, extra) => (fields[k] === 'optional' ? <span className="opt">optional{extra ? `, ${extra}` : ''}</span> : extra ? <span className="opt">{extra}</span> : null);
+  const mins = ws.hackathon.video_max_minutes;
 
   async function save(submit) {
     setBusy(submit ? 'submit' : 'save'); setError(''); setSaved('');
@@ -250,6 +267,7 @@ function ProjectPanel({ ws, now, onChange }) {
 
   return (
     <form className="ws-form" onSubmit={(e) => { e.preventDefault(); save(true); }} noValidate>
+      {ws.hackathon.submission_note && <p className="ws-note">{ws.hackathon.submission_note}</p>}
       <div className="ws-proj-status">
         <span className={`ws-tag mono ${submitted ? 'on' : ''}`}>{submitted ? 'Submitted' : project ? 'Draft' : 'Not started'}</span>
         {submitted && project.submitted_at && <span className="mono ws-dim">First submitted {formatWhen(project.submitted_at, ws.hackathon.timezone)}</span>}
@@ -258,10 +276,12 @@ function ProjectPanel({ ws, now, onChange }) {
         <label htmlFor="p-name">Project name</label>
         <input id="p-name" className="input" maxLength={60} placeholder="FarmPrice" value={form.name} onChange={set('name')} />
       </div>
-      <div className="field">
-        <label htmlFor="p-tagline">One-line description <span className="opt">{form.tagline.length}/120</span></label>
-        <input id="p-tagline" className="input" maxLength={120} placeholder="Market prices for farmers over SMS" value={form.tagline} onChange={set('tagline')} />
-      </div>
+      {show('tagline') && (
+        <div className="field">
+          <label htmlFor="p-tagline">One-line description {opt('tagline', `${form.tagline.length}/120`)}</label>
+          <input id="p-tagline" className="input" maxLength={120} placeholder="Market prices for farmers over SMS" value={form.tagline} onChange={set('tagline')} />
+        </div>
+      )}
       {tracks.length > 1 && (
         <div className="field">
           <label htmlFor="p-track">Track</label>
@@ -271,22 +291,30 @@ function ProjectPanel({ ws, now, onChange }) {
           </select>
         </div>
       )}
-      <div className="field">
-        <label htmlFor="p-desc">What it does and how you built it</label>
-        <textarea id="p-desc" className="input" rows={5} maxLength={4000} placeholder="The problem, your solution, the stack and what's next." value={form.description} onChange={set('description')} />
-      </div>
-      <div className="field">
-        <label htmlFor="p-repo">Code repository</label>
-        <input id="p-repo" className="input" type="url" placeholder="https://github.com/you/project" value={form.repo_url} onChange={set('repo_url')} />
-      </div>
-      <div className="field">
-        <label htmlFor="p-video">Demo video <span className="opt">2 minutes or less</span></label>
-        <input id="p-video" className="input" type="url" placeholder="https://youtu.be/…" value={form.video_url} onChange={set('video_url')} />
-      </div>
-      <div className="field">
-        <label htmlFor="p-demo">Live link <span className="opt">optional</span></label>
-        <input id="p-demo" className="input" type="url" placeholder="https://your-app.com" value={form.demo_url} onChange={set('demo_url')} />
-      </div>
+      {show('description') && (
+        <div className="field">
+          <label htmlFor="p-desc">What it does and how you built it {opt('description')}</label>
+          <textarea id="p-desc" className="input" rows={5} maxLength={4000} placeholder="The problem, your solution, the stack and what's next." value={form.description} onChange={set('description')} />
+        </div>
+      )}
+      {show('repo') && (
+        <div className="field">
+          <label htmlFor="p-repo">Code repository {opt('repo')}</label>
+          <input id="p-repo" className="input" type="url" placeholder="https://github.com/you/project" value={form.repo_url} onChange={set('repo_url')} />
+        </div>
+      )}
+      {show('video') && (
+        <div className="field">
+          <label htmlFor="p-video">Demo video {opt('video', mins ? `${mins} minute${mins === 1 ? '' : 's'} or less` : '')}</label>
+          <input id="p-video" className="input" type="url" placeholder="https://youtu.be/…" value={form.video_url} onChange={set('video_url')} />
+        </div>
+      )}
+      {show('demo') && (
+        <div className="field">
+          <label htmlFor="p-demo">Live link {opt('demo')}</label>
+          <input id="p-demo" className="input" type="url" placeholder="https://your-app.com" value={form.demo_url} onChange={set('demo_url')} />
+        </div>
+      )}
       <p className="rg-error" role="alert">{error}</p>
       {saved && <p className="mono ws-saved" role="status">{saved}</p>}
       <div className="row-gap">

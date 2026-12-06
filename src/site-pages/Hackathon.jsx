@@ -23,10 +23,38 @@ function ProjectLinks({ p }) {
   );
 }
 
-export default function Hackathon({ event, showcase = { projects: [], winners: [] } }) {
+function teamSize(min = 1, max = 4) {
+  if (max === 1) return 'Solo only';
+  if (min === max) return `Teams of ${max}`;
+  if (min === 1) return `Solo or teams up to ${max}`;
+  return `${min} to ${max} builders`;
+}
+
+function submissionText(fields = {}, mins) {
+  const f = { tagline: 'required', description: 'required', repo: 'required', video: 'required', demo: 'optional', ...fields };
+  const parts = [
+    f.repo === 'required' && 'code repo',
+    f.video === 'required' && `demo video${mins ? ` (${mins} min max)` : ''}`,
+    f.demo === 'required' && 'live link',
+    f.description === 'required' && 'write-up',
+  ].filter(Boolean);
+  if (!parts.length) return 'Project name and details';
+  const text = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+// One rule per line; leading bullets or numbers are dropped.
+const ruleLines = (rules) => (rules || '').split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(Boolean);
+
+export default function Hackathon({ event, criteria = [], showcase = { projects: [], winners: [] } }) {
   const tz = event.timezone || 'Africa/Lagos';
   const tracks = [...(event.tracks || [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
-  const prize = tracks.find((t) => t.prize)?.prize || 'TBA';
+  const prize = event.prize_pool || tracks.find((t) => t.prize)?.prize || 'TBA';
+  const rules = ruleLines(event.rules);
+  const faqs = (event.faqs || []).filter((f) => f.q);
+  // Optional sections are numbered in the order they appear.
+  let section = 4;
+  const num = () => `[${String(++section).padStart(2, '0')}]`;
   const dates = event.starts_at && event.ends_at
     ? `${fmt(event.starts_at, tz, { day: 'numeric', month: 'short' })} – ${fmt(event.ends_at, tz, { day: 'numeric', month: 'short', year: 'numeric' })}`
     : 'TBA';
@@ -51,9 +79,9 @@ export default function Hackathon({ event, showcase = { projects: [], winners: [
     .concat({ at: null, labels: ['Winners announced'], when: 'After judging' });
 
   const facts = [
-    ['Team size', '1 to 4 builders'],
-    ['Submission', 'Repo, demo video and short write-up'],
-    ['Judging', 'Impact, execution, design, pitch'],
+    ['Team size', teamSize(event.min_team_size, event.max_team_size)],
+    ['Submission', submissionText(event.submission_fields, event.video_max_minutes)],
+    ['Judging', criteria.length ? criteria.map((c) => c.name).join(', ') : 'Announced before kickoff'],
     ['Cost', 'Free to join'],
   ];
 
@@ -126,14 +154,56 @@ export default function Hackathon({ event, showcase = { projects: [], winners: [
                 {facts.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
               </dl>
               <div className="ev-links">
-                <Link href="/tracks#rules" className="link-arrow mono">Rules <span aria-hidden="true">&rarr;</span></Link>
+                {!rules.length && <Link href="/tracks#rules" className="link-arrow mono">Rules <span aria-hidden="true">&rarr;</span></Link>}
                 <Link href="/code-of-conduct" className="link-arrow mono">Code of conduct <span aria-hidden="true">&rarr;</span></Link>
               </div>
             </section>
 
+            {criteria.length > 0 && (
+              <section className="ev-block" aria-labelledby="ev-judge-h">
+                <h2 id="ev-judge-h" className="ev-label mono"><span>{num()}</span> How projects are judged</h2>
+                <ol className="ev-criteria">
+                  {criteria.map((c) => {
+                    const total = criteria.reduce((s, x) => s + Number(x.weight || 0), 0) || 1;
+                    return (
+                      <li key={c.name}>
+                        <span className="mono">{Math.round((Number(c.weight) / total) * 100)}%</span>
+                        <div><h3>{c.name}</h3>{c.description && <p>{c.description}</p>}</div>
+                        <i aria-hidden="true" style={{ width: `${(Number(c.weight) / total) * 100}%` }}></i>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            )}
+
+            {rules.length > 0 && (
+              <section className="ev-block" aria-labelledby="ev-rules-h">
+                <h2 id="ev-rules-h" className="ev-label mono"><span>{num()}</span> Rules</h2>
+                <ol className="ev-rules">
+                  {rules.map((r, i) => <li key={i}><span className="mono">{String(i + 1).padStart(2, '0')}</span><p>{r}</p></li>)}
+                </ol>
+                {event.submission_note && <p className="ev-subnote"><span className="mono">Submitting</span>{event.submission_note}</p>}
+              </section>
+            )}
+
+            {faqs.length > 0 && (
+              <section className="ev-block" aria-labelledby="ev-faq-h">
+                <h2 id="ev-faq-h" className="ev-label mono"><span>{num()}</span> FAQ</h2>
+                <div className="ev-faq">
+                  {faqs.map((f, i) => (
+                    <details key={i}>
+                      <summary>{f.q}<span aria-hidden="true">+</span></summary>
+                      <p>{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {showcase.projects.length > 0 && (
               <section className="ev-block" aria-labelledby="ev-proj-h">
-                <h2 id="ev-proj-h" className="ev-label mono"><span>[05]</span> Projects · {showcase.projects.length}</h2>
+                <h2 id="ev-proj-h" className="ev-label mono"><span>{num()}</span> Projects · {showcase.projects.length}</h2>
                 <ul className="ev-projects">
                   {showcase.projects.map((p) => (
                     <li key={p.id}>
