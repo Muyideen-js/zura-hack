@@ -8,11 +8,11 @@ import { TRACKS, TrackIcon } from '../components/site/tracks.jsx';
 
 const PODIUM = [
   { place: '2', suffix: 'nd', title: 'Runner up', h: 72 },
-  { place: '1', suffix: 'st', title: 'Overall winner', h: 100 },
+  { place: '1', suffix: 'st', title: 'Overall winner', prize: '$1,000', h: 100 },
   { place: '3', suffix: 'rd', title: 'Third place', h: 56 },
 ];
 
-const AWARDS = ['Best in each track', 'Best design', 'Best beginner team', 'Most creative idea', "People's choice"];
+const AWARDS = ['Best design', 'Best beginner team', 'Most creative idea', "People's choice"];
 
 const CRITERIA = [
   { k: 'Impact', q: 'Does it matter?', a: 'It solves a real problem for real people.' },
@@ -208,7 +208,7 @@ export default function Tracks() {
 
       <section className="sec" id="tracks" aria-labelledby="tr-h">
         <div className="shell">
-          <SectionHead index="01" kicker="Tracks" title="Six tracks. *One* entry." id="tr-h" lede="Every project enters one track. Ideas are only examples." />
+          <SectionHead index="01" kicker="Tracks" title="Three tracks. *One* entry." id="tr-h" lede="Every project enters one track and competes for the same prize. Ideas are only examples." />
           <Selector />
         </div>
       </section>
@@ -222,7 +222,7 @@ export default function Tracks() {
                 <Reveal className="pod-label" delay={0.3 + k * 0.1}>
                   <span className="pod-place">{p.place}<sup>{p.suffix}</sup></span>
                   <strong>{p.title}</strong>
-                  <span className="mono">Announcing soon</span>
+                  {p.prize ? <span className="pod-prize">{p.prize}</span> : <span className="mono">Announcing soon</span>}
                 </Reveal>
                 <motion.div
                   className="pod-block"

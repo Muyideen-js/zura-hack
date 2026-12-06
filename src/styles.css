@@ -1510,3 +1510,5 @@ input[type="datetime-local"].cs-input { color-scheme: dark; }
 .community.compact .community-btn { width: 100%; justify-content: center; }
 
 .ev-time li em.mono { color: var(--signal-ink); font-weight: 700; }
+
+.pod-prize { font: 700 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--f-display); letter-spacing: -.03em; color: var(--signal); }

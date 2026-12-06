@@ -1,9 +1,6 @@
 export const TRACKS = [
   { slug: 'ai', name: 'AI and agents', tags: 'Chatbots, copilots, workflows', body: 'Assistants, automations and tools that use AI to save people real time.', ideas: ['A study buddy that quizzes you from your notes', 'An agent that handles small business bookkeeping', 'Voice assistants in local languages'] },
   { slug: 'fintech', name: 'Fintech and payments', tags: 'Wallets, payments, savings', body: 'Better ways to send, save, spend and manage money.', ideas: ['Group savings (ajo, esusu) made transparent', 'Simple invoicing for freelancers', 'Spending insights for students'] },
-  { slug: 'web3', name: 'Web3 and open source', tags: 'dApps, protocols, OSS', body: 'Onchain apps, public goods and open tools anyone can build on.', ideas: ['Cross-border payments for creators', 'Open tools that help contributors get paid', 'Verifiable certificates and records'] },
-  { slug: 'devtools', name: 'Developer tools', tags: 'CLIs, APIs, extensions', body: 'Things that make building software faster, easier or more fun.', ideas: ['CLIs that remove boring setup', 'Better docs or API playgrounds', 'Editor extensions and bots'] },
-  { slug: 'design', name: 'Design and UX', tags: 'Interfaces, flows, brand', body: 'Products that look great and feel effortless to use.', ideas: ['Redesign a service everyone struggles with', 'Accessible apps for people with disabilities', 'Design systems for local startups'] },
   { slug: 'impact', name: 'Social impact', tags: 'Edtech, healthtech, agritech', body: 'Solutions for education, health, agriculture and local communities.', ideas: ['Market prices for farmers over SMS', 'Clinic queue and appointment tools', 'Learning tools that work offline'] },
 ];
 
