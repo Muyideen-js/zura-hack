@@ -98,9 +98,9 @@ function Hero() {
           </Reveal>
           <Reveal now className="hh-cta" delay={1.25}>
             <Magnetic>
-              <Link href="/hackathon" className="btn btn-signal btn-lg" data-cursor="Go">Join a hackathon <span aria-hidden="true">&rarr;</span></Link>
+              <Link href="/hackathon" className="btn btn-signal" data-cursor="Go">Join a hackathon <span aria-hidden="true">&rarr;</span></Link>
             </Magnetic>
-            <Link href="/sponsors" className="btn btn-line btn-lg">Partner with us</Link>
+            <Link href="/sponsors" className="btn btn-line">Partner with us</Link>
           </Reveal>
           <Reveal now className="hh-scroll mono" delay={1.4}>
             <span>Scroll</span><i aria-hidden="true"></i>
