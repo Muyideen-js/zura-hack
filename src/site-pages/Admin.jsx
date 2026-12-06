@@ -48,7 +48,13 @@ function download(name, text) {
 function Overview({ h, ov, refresh }) {
   const [status, setStatus] = useState(h.status);
   const [msg, setMsg] = useState('');
+  const [mail, setMail] = useState(null);
   useEffect(() => setStatus(h.status), [h.status]);
+  useEffect(() => {
+    let live = true;
+    call('admin_email_stats', { p_hackathon: h.id }).then((m) => live && setMail(m)).catch(() => live && setMail(null));
+    return () => { live = false; };
+  }, [h.id, ov]);
   const s = ov.stats;
   const tiles = [
     ['Registered', s.registrations], ['Teams', s.teams], ['In a team', s.in_teams], ['Without a team', s.looking],
@@ -63,6 +69,12 @@ function Overview({ h, ov, refresh }) {
       <dl className="adm-stats">
         {tiles.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
       </dl>
+      {mail && (
+        <p className="mono adm-mail">
+          Emails <span>{mail.sent} sent</span><span>{mail.pending} queued</span>
+          <span className={mail.failed ? 'bad' : ''}>{mail.failed} failed</span>
+        </p>
+      )}
       <div className="ev-block adm-row">
         <div className="field">
           <label htmlFor="adm-status">Event status</label>

@@ -11,6 +11,7 @@ const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', displ
 const description = 'Zura Hack runs in-person and online hackathons for devs, designers and founders. Build real products, meet real builders and win real prizes.';
 
 export const metadata = {
+  metadataBase: new URL('https://www.zura.com.ng'),
   title: { default: 'Zura Hack | Hackathons for builders', template: '%s | Zura Hack' },
   description,
   icons: { icon: '/favicon.png' },
