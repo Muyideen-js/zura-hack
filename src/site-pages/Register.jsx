@@ -165,8 +165,10 @@ export default function Register() {
         return;
       }
 
+      const { data: auth } = await supabase.auth.getUser();
       const { error: registrationError } = await supabase.from('registrations').insert({
         hackathon_id: event.id,
+        user_id: auth.user?.id || null,
         name: data.name.trim(),
         email: data.email.trim().toLowerCase(),
         phone: data.phone.trim() || null,
