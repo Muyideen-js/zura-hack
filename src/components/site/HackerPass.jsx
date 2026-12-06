@@ -41,7 +41,7 @@ export default function HackerPass({ data, stamped }) {
         </div>
         <div className="pass-format mono">{data.format}</div>
         <p className="pass-name">{data.name || 'Your name'}</p>
-        <p className="pass-role">{data.role || 'Your craft'}</p>
+        <p className="pass-role">{data.handle ? `@${data.handle} · ` : ''}{data.role || 'Your craft'}</p>
         <dl className="pass-grid mono">
           <div><dt>Level</dt><dd>{data.level}</dd></div>
           <div><dt>Team</dt><dd>{(data.team || '—').replace('Yes, I have a team', 'Has a team').replace('Looking for a team', 'Looking').replace('Prefer to build solo', 'Solo')}</dd></div>

@@ -121,7 +121,7 @@ export default function EntryPanel({ event }) {
               <h2>Join this hackathon.</h2>
               <p>Create your free account to get your spot.</p>
               <Link className="btn btn-signal" href={`/auth?next=${encodeURIComponent(here)}`}>Sign up to join <span aria-hidden="true">&rarr;</span></Link>
-              <p className="entry-fine">Already have an account? The same button signs you in.</p>
+              <p className="entry-fine">Already have an account? <Link href={`/signin?next=${encodeURIComponent(here)}`}>Sign in</Link></p>
             </div>
           )}
 

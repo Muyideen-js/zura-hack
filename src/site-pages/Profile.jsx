@@ -10,12 +10,21 @@ import { safeNext, useParticipant } from '../hooks/useParticipant.js';
 
 const CRAFTS = ['Developer', 'Designer', 'Founder', 'Student', 'Product manager', 'Other'];
 const LEVELS = ['Beginner', 'Intermediate', 'Experienced'];
+const USERNAME = /^[a-z0-9_]{3,20}$/;
+
+const HANDLE_NOTE = {
+  checking: 'Checking…',
+  ok: 'Available',
+  taken: 'Taken. Try another.',
+  invalid: '3–20 characters: letters, numbers and _',
+};
 
 export default function Profile() {
   const router = useRouter();
   const { loading, user, profile, onboarded, refresh } = useParticipant();
   const [next, setNext] = useState(null);
-  const [form, setForm] = useState({ name: '', phone: '', craft: '', level: 'Intermediate', skills: '' });
+  const [form, setForm] = useState({ name: '', username: '', phone: '', craft: '', level: 'Intermediate', skills: '' });
+  const [handle, setHandle] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
@@ -34,6 +43,7 @@ export default function Profile() {
     if (!profile) return;
     setForm({
       name: profile.onboarded_at ? profile.display_name || '' : '',
+      username: profile.username || '',
       phone: profile.phone || '',
       craft: profile.craft || '',
       level: profile.level || 'Intermediate',
@@ -41,16 +51,33 @@ export default function Profile() {
     });
   }, [profile]);
 
+  // Live availability check, debounced. Your own current username counts as available.
+  useEffect(() => {
+    const u = form.username;
+    if (!u) return setHandle('');
+    if (!USERNAME.test(u)) return setHandle('invalid');
+    if (u === profile?.username) return setHandle('ok');
+    setHandle('checking');
+    const timer = setTimeout(async () => {
+      const { data } = await supabase.rpc('username_available', { p_username: u });
+      setHandle(data ? 'ok' : 'taken');
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [form.username, profile?.username]);
+
   const set = (k) => (v) => { setSaved(false); setForm((f) => ({ ...f, [k]: v && v.target ? v.target.value : v })); };
 
   async function submit(e) {
     e.preventDefault();
     if (!form.name.trim()) return setError('Add your full name.');
+    if (!USERNAME.test(form.username)) return setError('Pick a username: 3–20 letters, numbers or _.');
+    if (handle === 'taken') return setError('That username is taken. Try another.');
     if (!form.craft) return setError('Pick what you do.');
     setBusy(true);
     setError('');
     const { error: saveError } = await supabase.from('profiles').update({
       display_name: form.name.trim(),
+      username: form.username,
       phone: form.phone.trim() || null,
       craft: form.craft,
       level: form.level,
@@ -58,6 +85,8 @@ export default function Profile() {
       onboarded_at: profile?.onboarded_at || new Date().toISOString(),
     }).eq('id', user.id);
     setBusy(false);
+    if (saveError?.code === '23505') { setHandle('taken'); return setError('That username is taken. Try another.'); }
+    if (saveError?.message?.includes('reserved')) { setHandle('taken'); return setError(saveError.message); }
     if (saveError) return setError('We could not save your profile. Try again.');
     if (next) { router.replace(next); return; }
     setSaved(true);
@@ -94,6 +123,19 @@ export default function Profile() {
                 <input id="pf-phone" type="tel" className="input" autoComplete="tel" placeholder="080 0000 0000" value={form.phone} onChange={set('phone')} />
               </div>
             </div>
+            <div className="field">
+              <label htmlFor="pf-username">Username <span className="opt">one per person, unique</span></label>
+              <div className={`pf-handle ${handle}`}>
+                <span className="mono" aria-hidden="true">@</span>
+                <input
+                  id="pf-username" className="input" autoComplete="username" autoCapitalize="none" spellCheck={false}
+                  maxLength={20} placeholder="amina_builds" value={form.username}
+                  aria-describedby="pf-username-note"
+                  onChange={(e) => set('username')(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+                />
+              </div>
+              <span id="pf-username-note" className={`pf-note mono ${handle}`} aria-live="polite">{HANDLE_NOTE[handle] || 'Shown to teammates and judges.'}</span>
+            </div>
             <p className="rg-q mono">I am a</p>
             <Choice name="craft" options={CRAFTS} value={form.craft} onChange={set('craft')} />
             <p className="rg-q mono">Experience</p>
@@ -110,7 +152,7 @@ export default function Profile() {
           </Reveal>
         </div>
         <Reveal now className="pf-pass" delay={0.3}>
-          <HackerPass data={{ name: form.name, email: user.email, role: form.craft, level: form.level, skills: form.skills, team: '—', format: 'Builder' }} />
+          <HackerPass data={{ name: form.name, handle: form.username, email: user.email, role: form.craft, level: form.level, skills: form.skills, team: '—', format: 'Builder' }} />
         </Reveal>
       </div>
     </main>
