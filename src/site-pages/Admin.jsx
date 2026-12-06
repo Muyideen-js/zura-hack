@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Reveal, Words } from '../components/site/Motion.jsx';
 import { supabase } from '../../lib/supabase/browser.js';
@@ -368,18 +369,9 @@ export default function Admin() {
   }, [h]);
   useEffect(() => { setOv(null); refresh(); }, [refresh]);
 
-  if (loading || (user && staff === null)) return <main id="main" className="adm"><div className="shell"><p className="mono dash-wait">Loading…</p></div></main>;
-  if (!user || !staff) {
-    return (
-      <main id="main" className="adm">
-        <div className="shell dash-empty">
-          <span className="mono">Organizer console</span>
-          <h1>Organizer access only.</h1>
-          <Link className="btn btn-signal" href={user ? '/dashboard' : '/auth?next=/admin'}>{user ? 'Back to dashboard' : 'Sign in'} <span aria-hidden="true">&rarr;</span></Link>
-        </div>
-      </main>
-    );
-  }
+  // Anyone who isn't an organizer gets the normal 404 page, so the console isn't advertised.
+  if (!loading && (!user || staff === false)) notFound();
+  if (loading || staff === null) return <main id="main" className="adm" />;
 
   const tabs = h ? [['overview', 'Overview'], ['participants', 'Participants'], ['judges', 'Judges'], ['results', 'Results'], ['settings', 'Settings']] : [['settings', 'New hackathon']];
   const current = h ? tab : 'settings';

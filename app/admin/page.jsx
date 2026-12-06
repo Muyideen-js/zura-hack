@@ -1,9 +1,8 @@
 import Admin from '../../src/site-pages/Admin.jsx';
 
 export const metadata = {
-  title: 'Organizer console',
-  description: 'Manage Zura Hack hackathons.',
-  robots: { index: false },
+  title: { absolute: 'Zura Hack' },
+  robots: { index: false, follow: false },
 };
 
 export default function Page() {
