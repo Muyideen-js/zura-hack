@@ -212,7 +212,7 @@ export default function Register() {
         <div className="rg-left">
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Register</span></Reveal>
           <Words now as="h1" className="rg-title" text="Get your *hacker pass.*" />
-          <Reveal now as="p" className="rg-lede" delay={0.2}>Register your interest and you&apos;ll be first to know when spots open, in the room or online.</Reveal>
+          <Reveal now as="p" className="rg-lede" delay={0.2}>Takes about a minute.</Reveal>
 
           {!status ? (
             <form className="rg-form" noValidate onSubmit={submit}>
@@ -317,14 +317,14 @@ export default function Register() {
             <motion.div className="rg-done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <p className="mono">Registration received</p>
               <h2>You&apos;re registered.</h2>
-              <p>We&apos;ve saved your details for the next Zura Hack. We&apos;ll send event updates to your email.</p>
+              <p>We&apos;ll email you event updates.</p>
             </motion.div>
           )}
         </div>
 
         <div className="rg-right">
           <Pass data={data} stamped={status} />
-          <p className="mono rg-caption">Your pass updates as you type. Move your cursor over it.</p>
+          <p className="mono rg-caption">Your pass updates as you type.</p>
         </div>
       </div>
     </main>

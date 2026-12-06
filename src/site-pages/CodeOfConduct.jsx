@@ -70,7 +70,7 @@ export default function CodeOfConduct() {
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Code of conduct</span></Reveal>
           <Words now as="h1" className="ph-title" text="Zura Hack is for *everyone.*" />
           <div className="ph-foot">
-            <Reveal now as="p" className="ph-lede" delay={0.2}>This is how we expect people to treat each other at the event, online and everywhere in between.</Reveal>
+            <Reveal now as="p" className="ph-lede" delay={0.2}>How we treat each other, in the room and online.</Reveal>
             <Reveal now className="coc-meta mono" delay={0.3}><span>7 chapters</span><span>Short read</span><span>Updated Nov 2026</span></Reveal>
           </div>
         </div>

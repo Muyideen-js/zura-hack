@@ -16,44 +16,37 @@ const ParticleField = dynamic(() => import('../components/landing/ParticleField.
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
 const FORMATS = {
-  'in-person': { label: 'In the room', line: 'One room full of builders, mentors on the floor and a stage for your demo.' },
-  online: { label: 'From anywhere', line: 'Build from wherever you are. Mentors on call, kickoff and demos streamed live.' },
+  'in-person': { label: 'In the room', line: 'Build side by side. Demo on stage.' },
+  online: { label: 'From anywhere', line: 'Build from anywhere. Demo on the stream.' },
 };
 
 const WHO = [
-  { role: 'Developers', photo: 'developer', body: 'Frontend, backend, mobile, AI or web3. Bring your stack and ship something people can use.', chips: ['Frontend', 'Backend', 'Mobile', 'AI', 'Web3'] },
-  { role: 'Designers', photo: 'designer', body: 'UI, UX and brand. See your work come alive in a product built in front of you.', chips: ['UI', 'UX', 'Brand', 'Motion'] },
-  { role: 'Founders', photo: 'founder', body: 'Test an idea fast, find your next teammate and pitch to people who can help you grow.', chips: ['Ideas', 'Pitching', 'Product', 'Teams'] },
+  { role: 'Developers', photo: 'developer', body: 'Bring your stack. Ship something people use.', chips: ['Frontend', 'Backend', 'Mobile', 'AI', 'Web3'] },
+  { role: 'Designers', photo: 'designer', body: 'Watch your designs become a working product.', chips: ['UI', 'UX', 'Brand', 'Motion'] },
+  { role: 'Founders', photo: 'founder', body: 'Test an idea fast and find your next teammate.', chips: ['Ideas', 'Pitching', 'Product', 'Teams'] },
 ];
 
 const JOURNEY = [
-  { title: 'Register', photo: 'laptops', body: "Save your spot and be first to know when the next hackathon opens.", room: 'Pick a format', online: 'Or sign up for both' },
-  { title: 'Register and form a team', photo: 'team', body: 'Sign up solo or with friends. Solo hackers get matched with a team.', room: 'Meet at the venue', online: 'Match in the community' },
-  { title: 'Kickoff', photo: 'crowd', body: 'Meet the mentors, hear from sponsors and get the tracks and rules.', room: 'On stage', online: 'On the stream' },
-  { title: 'Build', photo: 'hacking', body: 'Heads down. Mentors check in with every team to help you get unstuck.', room: 'Mentors at your table', online: 'Mentors on call' },
-  { title: 'Demo and judging', photo: 'founder', body: 'Show what you built to the judges. A working demo beats a perfect deck.', room: 'Live on stage', online: 'Live demo or video' },
-  { title: 'Awards', photo: 'stage', body: 'Winners are announced, prizes go out and the celebration starts.', room: 'In the room', online: 'Streamed to everyone' },
-];
-
-const CRITERIA = [
-  { k: 'Impact', q: 'Does it matter?', a: 'It solves a real problem for real people.' },
-  { k: 'Execution', q: 'Does it work?', a: 'A working demo beats a perfect slide deck.' },
-  { k: 'Design', q: 'Is it easy to use?', a: 'Clear, thoughtful and pleasant to use.' },
-  { k: 'Pitch', q: 'Can you tell the story?', a: "Explain the problem, the solution and what's next." },
+  { title: 'Register', photo: 'laptops', body: "Pick an event and save your spot.", room: 'Pick a format', online: 'Or sign up for both' },
+  { title: 'Form a team', photo: 'team', body: 'Come with friends or get matched.', room: 'Meet at the venue', online: 'Match in the community' },
+  { title: 'Kickoff', photo: 'crowd', body: 'Meet mentors and get the tracks and rules.', room: 'On stage', online: 'On the stream' },
+  { title: 'Build', photo: 'hacking', body: 'Heads down. Mentors help you get unstuck.', room: 'Mentors at your table', online: 'Mentors on call' },
+  { title: 'Demo and judging', photo: 'founder', body: 'Show the judges what works.', room: 'Live on stage', online: 'Live demo or video' },
+  { title: 'Awards', photo: 'stage', body: 'Winners announced. Prizes go out.', room: 'In the room', online: 'Streamed to everyone' },
 ];
 
 const FAQ = [
-  { q: 'Is Zura Hack in person or online?', a: 'Both. We run in-person hackathons and online editions. Pick the one that suits you when you register, or sign up for both.' },
-  { q: 'Who can join?', a: 'Anyone who builds or wants to: developers, designers, founders and students. Beginners are welcome.' },
-  { q: 'Do I need a team?', a: 'No. Come with a team or find one. We help solo hackers find teammates at the venue and in our online community.' },
-  { q: 'How do online hackathons work?', a: 'You build from wherever you are. Kickoff and workshops are streamed, mentors hold office hours on call, and you submit your project with a live or recorded demo.' },
-  { q: "I'm a beginner. Should I still come?", a: 'Yes. Mentors will be around to help, and joining a team with mixed experience is one of the fastest ways to learn.' },
-  { q: 'Can I start building before the event?', a: 'Come with ideas, sketches and research, but write your project during the hackathon so every team starts on equal ground.' },
-  { q: 'When and where is it?', a: "We're announcing dates and the venue soon. Register early and follow @zura_hack on X so you don't miss it." },
-  { q: 'How can my company get involved?', a: 'Email hack@zura.com.ng. We offer headline, track and community partnerships, plus mentoring and speaking slots.' },
+  { q: 'Is Zura Hack in person or online?', a: 'Both. Each event lists its format.' },
+  { q: 'Who can join?', a: 'Developers, designers, founders and students. Beginners welcome.' },
+  { q: 'Do I need a team?', a: "No. Come solo and we'll help you find teammates." },
+  { q: 'How do online hackathons work?', a: 'Build from anywhere. Kickoff is streamed, mentors are on call and you submit a live or recorded demo.' },
+  { q: "I'm a beginner. Should I still come?", a: 'Yes. Mentors help, and mixed teams are a fast way to learn.' },
+  { q: 'Can I start building before the event?', a: 'Bring ideas and sketches, but write the code during the event.' },
+  { q: 'When and where is it?', a: "Check the Hackathons page. Beta Edition runs online, 7–20 Dec 2026." },
+  { q: 'How can my company get involved?', a: 'Email hack@zura.com.ng or see the Sponsors page.' },
 ];
 
-const MANIFESTO = 'Most good ideas never leave the *group chat.* Zura Hack is where they *finally* get built, in a room full of builders or online with builders *everywhere.*';
+const MANIFESTO = 'Most good ideas never leave the *group chat.* Zura Hack is where they *finally* get built.';
 
 /* ---------------- hero ---------------- */
 
@@ -76,7 +69,7 @@ function Hero() {
 
         <div className="hh-main">
           <Words now as="h1" className="hh-title" delay={0.45} stagger={0.06} text="Build real products, *in the room or online.*" />
-          <Reveal now as="p" className="hh-sub" delay={0.9}>Hackathons for developers, designers and founders. Meet real builders, ship something that works and win real prizes.</Reveal>
+          <Reveal now as="p" className="hh-sub" delay={0.9}>Hackathons for developers, designers and founders.</Reveal>
         </div>
 
         <div className="hh-bottom">
@@ -189,19 +182,19 @@ function Formats() {
   const panels = [
     {
       key: 'room', n: '01', tag: 'In-person', title: 'In the room',
-      body: "Build side by side with your team, grab a mentor when you're stuck and demo on stage in front of the judges and the crowd.",
+      body: "Build with your team, grab a mentor and demo on stage.",
       list: ['Mentors on the floor', 'Workshops and talks at the venue', 'Food, power and wifi sorted', 'Live demos on stage'],
     },
     {
       key: 'online', n: '02', tag: 'Online', title: 'From anywhere',
-      body: "No travel, no venue limit. Join from your city, team up with builders you'd never meet otherwise and ship on your own setup.",
+      body: "Join from your city and ship on your own setup.",
       list: ['Mentor office hours on call', 'Kickoff and workshops streamed live', 'Team matching in the community', 'Submit a live demo or a video'],
     },
   ];
   return (
     <section className="sec" id="formats" aria-labelledby="formats-h">
       <div className="shell">
-        <SectionHead index="02" kicker="Formats" title="Two ways in. *Same bar.*" id="formats-h" lede="Same tracks, same judging criteria and the same energy, whether you're in the room or online." />
+        <SectionHead index="02" kicker="Formats" title="Two ways in. *Same bar.*" id="formats-h" />
         <div className="fmt" onPointerLeave={() => setActive(null)}>
           {panels.map((p) => (
             <article
@@ -230,7 +223,7 @@ function Who() {
   return (
     <section className="sec" id="who" aria-labelledby="who-h">
       <div className="shell">
-        <SectionHead index="03" kicker="Who it's for" title="Builders of *every* kind." id="who-h" lede="Great products need more than code. Every team is stronger with a mix of skills." />
+        <SectionHead index="03" kicker="Who it's for" title="Builders of *every* kind." id="who-h" />
         <div className="stack">
           {WHO.map((w, i) => (
             <article className={`stack-card stack-${i}`} key={w.role} style={{ '--i': i }}>
@@ -244,7 +237,7 @@ function Who() {
             </article>
           ))}
         </div>
-        <Reveal as="p" className="note mono">Beginners welcome. No team yet? We'll help you find one, in person or online.</Reveal>
+        <Reveal as="p" className="note mono">Beginners welcome. No team? We'll match you.</Reveal>
       </div>
     </section>
   );
@@ -269,7 +262,7 @@ function TracksList() {
   return (
     <section className="sec" id="tracks" aria-labelledby="tracks-h">
       <div className="shell">
-        <SectionHead index="04" kicker="Tracks" title="Pick a problem *worth solving.*" id="tracks-h" lede="Choose the track that excites you. Final tracks and sponsor prizes are shared before each event." />
+        <SectionHead index="04" kicker="Tracks" title="Pick a problem *worth solving.*" id="tracks-h" />
         <div className="tl" ref={listRef} onPointerMove={move} onPointerLeave={() => setHover(-1)}>
           <ol>
             {TRACKS.map((t, i) => (
@@ -437,13 +430,13 @@ function Bento() {
               <p className="msg me">That was it. Shipping.</p>
               <p className="msg them typing"><i></i><i></i><i></i></p>
             </div>
-            <p className="bt-copy">Experienced engineers, designers and founders help you get unstuck and sharpen your pitch.</p>
+            <p className="bt-copy">Mentors help you get unstuck.</p>
           </Reveal>
           <Reveal className="bt bt-eq" delay={0.08}>
             <Photo name="crowd" className="bt-bg" sizes="(max-width: 900px) 100vw, 25vw" />
             <div className="eq" aria-hidden="true">{Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ '--k': i }}></i>)}</div>
             <h3>Workshops and talks</h3>
-            <p>Short sessions from sponsors and builders on tools you can use right away.</p>
+            <p>Short sessions on tools you can use right away.</p>
           </Reveal>
           <Reveal className="bt bt-prize" delay={0.16}>
             <svg className="badge-spin" viewBox="0 0 200 200" aria-hidden="true">
@@ -452,7 +445,7 @@ function Bento() {
             </svg>
             <span className="badge-core" aria-hidden="true">&#9733;</span>
             <h3>Real prizes</h3>
-            <p>Top teams win prizes from our sponsors, plus awards for the best build in each track.</p>
+            <p>Sponsor prizes plus awards in each track.</p>
           </Reveal>
           <Reveal className="bt bt-net" delay={0.08}>
             <svg viewBox="0 0 300 140" aria-hidden="true" className="net">
@@ -464,7 +457,7 @@ function Bento() {
               ))}
             </svg>
             <h3>A community that stays</h3>
-            <p>Meet the people you&apos;ll keep building with long after the event ends.</p>
+            <p>Meet the people you&apos;ll build with next.</p>
           </Reveal>
           <Reveal className="bt bt-signal" delay={0.16}>
             <span className="bt-big">0&rarr;1</span>
@@ -478,28 +471,6 @@ function Bento() {
 }
 
 /* ---------------- judging ---------------- */
-
-function Judging() {
-  return (
-    <section className="sec" aria-labelledby="judge-h">
-      <div className="shell">
-        <SectionHead index="07" kicker="Judging" title="What the judges *look for.*" id="judge-h" lede="You don't need the most complex project to win. You need one that works and matters." />
-        <div className="crit">
-          {CRITERIA.map((c, i) => (
-            <Reveal className="crit-col" key={c.k} delay={i * 0.08}>
-              <span className="crit-n">0{i + 1}</span>
-              <span className="mono crit-k">{c.k}</span>
-              <h3>{c.q}</h3>
-              <p>{c.a}</p>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------------- page ---------------- */
 
 export default function Home() {
   return (
@@ -520,16 +491,15 @@ export default function Home() {
       <TracksList />
       <Journey />
       <Bento />
-      <Judging />
 
       <section className="sec" aria-labelledby="sp-h">
         <div className="shell">
-          <SectionHead index="08" kicker="Sponsors and partners" title="Back the *builders.*" id="sp-h" lede="Put your brand in front of the developers, designers and founders building what comes next, in the room and online." />
+          <SectionHead index="07" kicker="Sponsors and partners" title="Back the *builders.*" id="sp-h" />
           <Reveal className="first">
             <div className="first-copy">
               <p className="mono first-k"><i aria-hidden="true"></i>Partnerships open</p>
               <h3>Be one of our first partners.</h3>
-              <p>We&apos;re lining up the companies and communities behind our first editions. Early partners help shape the tracks, the prizes and the experience.</p>
+              <p>Early partners help shape the tracks and prizes.</p>
               <div className="row-gap">
                 <Link href="/sponsors" className="btn btn-signal">See sponsor packages <span aria-hidden="true">&rarr;</span></Link>
                 <a href="mailto:hack@zura.com.ng?subject=Partnering%20with%20Zura%20Hack" className="btn btn-line">hack@zura.com.ng</a>
@@ -550,7 +520,7 @@ export default function Home() {
 
       <section className="sec" id="faq" aria-labelledby="faq-h">
         <div className="shell faq-grid">
-          <SectionHead index="09" kicker="FAQ" title="Questions, *answered.*" id="faq-h" lede="Still curious? Email hack@zura.com.ng or send us a DM on X." align="stack" />
+          <SectionHead index="08" kicker="FAQ" title="Questions, *answered.*" id="faq-h" lede="More questions? hack@zura.com.ng" align="stack" />
           <Accordion items={FAQ} />
         </div>
       </section>
@@ -558,7 +528,7 @@ export default function Home() {
       <section className="fin" aria-labelledby="fin-h">
         <div className="shell">
           <Words as="h2" id="fin-h" className="fin-title" text="Ready to *build?*" />
-          <Reveal as="p" className="fin-copy" delay={0.2}>Spots will be limited. Register early and be first to know when the next hackathon opens.</Reveal>
+          <Reveal as="p" className="fin-copy" delay={0.2}>Spots are limited. Register early.</Reveal>
           <Reveal className="fin-actions" delay={0.3}>
             <Magnetic strength={0.45}>
               <Link href="/register" className="orb" data-cursor="Join">

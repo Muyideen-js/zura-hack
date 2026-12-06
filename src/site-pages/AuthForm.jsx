@@ -31,11 +31,11 @@ export default function AuthForm() {
         <div className="auth-copy">
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Participant access</span></Reveal>
           <Words now as="h1" className="ph-title" text="Your builder *dashboard.*" />
-          <Reveal now as="p" className="ph-lede" delay={0.2}>Sign in with a magic link to manage your hackathon registration, team and project.</Reveal>
+          <Reveal now as="p" className="ph-lede" delay={0.2}>Sign in with a link sent to your email.</Reveal>
         </div>
         <Reveal className="auth-card" delay={0.3}>
           {sent ? (
-            <div className="auth-message"><span className="mono">Check your inbox</span><h2>Magic link sent.</h2><p>Open the link in your email to continue to your dashboard. You can close this tab after opening it.</p><button type="button" className="btn btn-line" onClick={() => setSent(false)}>Use another email</button></div>
+            <div className="auth-message"><span className="mono">Check your inbox</span><h2>Magic link sent.</h2><p>Open it to go to your dashboard.</p><button type="button" className="btn btn-line" onClick={() => setSent(false)}>Use another email</button></div>
           ) : (
             <form onSubmit={submit} noValidate>
               <label className="mono" htmlFor="auth-email">Email address</label>

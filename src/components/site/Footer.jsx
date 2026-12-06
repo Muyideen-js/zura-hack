@@ -18,10 +18,10 @@ export default function Footer() {
             </div>
             <div className="ftr-status">
               <div className="ftr-status-top mono"><span><i aria-hidden="true"></i>Next edition</span><span>2026</span></div>
-              <p className="ftr-status-big">Dates announcing soon</p>
+              <p className="ftr-status-big">Beta Edition</p>
               <dl className="ftr-status-list">
-                <div><dt className="mono">Formats</dt><dd>In-person + online</dd></div>
-                <div><dt className="mono">Open to</dt><dd>Devs, designers, founders</dd></div>
+                <div><dt className="mono">Format</dt><dd>Online</dd></div>
+                <div><dt className="mono">Dates</dt><dd>7–20 Dec 2026</dd></div>
                 <div><dt className="mono">Registration</dt><dd>Open now</dd></div>
               </dl>
             </div>
