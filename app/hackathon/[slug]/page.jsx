@@ -19,6 +19,9 @@ export default async function Page({ params }) {
     .maybeSingle();
 
   if (!event) notFound();
-  const { data: showcase } = await supabase.rpc('hackathon_showcase', { p_slug: params.slug });
-  return <Hackathon event={event} showcase={showcase || { projects: [], winners: [] }} />;
+  const [{ data: showcase }, { data: criteria }] = await Promise.all([
+    supabase.rpc('hackathon_showcase', { p_slug: params.slug }),
+    supabase.from('rubrics').select('name,description,weight,position').eq('hackathon_id', event.id).order('position'),
+  ]);
+  return <Hackathon event={event} criteria={criteria || []} showcase={showcase || { projects: [], winners: [] }} />;
 }
