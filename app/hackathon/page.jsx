@@ -4,6 +4,7 @@ import Hackathons from '../../src/site-pages/Hackathons.jsx';
 export const revalidate = 60;
 
 export const metadata = {
+  alternates: { canonical: '/hackathon' },
   title: 'Hackathons',
   description: 'Explore upcoming and past Zura Hack hackathons.',
 };
