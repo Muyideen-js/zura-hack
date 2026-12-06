@@ -48,7 +48,7 @@ function blank() {
     registration_opens_at: '', registration_closes_at: '', starts_at: '', submission_closes_at: '', ends_at: '',
     min_team_size: 1, max_team_size: 4,
     submission_fields: { tagline: 'required', description: 'required', repo: 'required', video: 'off', demo: 'optional', x_post: 'required' },
-    video_max_minutes: '2', submission_note: '', x_hashtag: 'zurahack', x_handle: 'zura_hack',
+    video_max_minutes: '2', submission_note: '', x_hashtag: 'zurahack', x_handle: 'zura_hack', community_url: '',
     tracks: [{ name: 'Open Build', description: 'Build anything that solves a real problem.', prize: '' }],
     criteria: DEFAULT_CRITERIA, rules: DEFAULT_RULES, faqs: [],
   };
@@ -67,6 +67,7 @@ function fromEvent(h) {
     submission_fields: { ...blank().submission_fields, x_post: 'off', ...(h.submission_fields || {}) },
     x_hashtag: h.x_hashtag || 'zurahack',
     x_handle: h.x_handle || 'zura_hack',
+    community_url: h.community_url || '',
     video_max_minutes: h.video_max_minutes == null ? '' : String(h.video_max_minutes),
     tracks: (h.tracks || []).map((t) => ({ id: t.id, name: t.name, description: t.description || '', prize: t.prize || '' })),
     criteria: (h.criteria || []).map((c) => ({ id: c.id, name: c.name, description: c.description || '', weight: Number(c.weight) })),
@@ -253,6 +254,7 @@ export default function Builder({ event, onSaved, onDirty }) {
             </Field>
             <Field id="b-summary" label="One-line summary" hint={`${form.summary.length}/160`} wide><input id="b-summary" className="cs-input" maxLength={160} placeholder="Two weeks to build something people use." value={form.summary} onChange={set('summary')} /></Field>
             <Field id="b-desc" label="About this hackathon" hint="optional" wide><textarea id="b-desc" className="cs-input" rows={4} placeholder="Who it's for, what you'll build, what makes this edition special." value={form.description} onChange={set('description')} /></Field>
+            <Field id="b-community" label="Community link" hint="WhatsApp, Discord… only registered people see it" wide><input id="b-community" className="cs-input" type="url" placeholder="https://chat.whatsapp.com/…" value={form.community_url} onChange={set('community_url')} /></Field>
             <Field id="b-prize" label="Prize pool" hint="shown on the event page"><input id="b-prize" className="cs-input" placeholder="₦1,000,000 in prizes" value={form.prize_pool} onChange={set('prize_pool')} /></Field>
           </div>
         </Section>
