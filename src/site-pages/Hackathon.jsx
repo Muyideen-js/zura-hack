@@ -41,17 +41,17 @@ export default function Hackathon({ event }) {
         <div className="shell">
           <SectionHead index="01" kicker="The event" title={data.format === 'online' ? 'Build from *anywhere.*' : 'Build with *builders.*'} id="details-h" lede={data.description} />
           <div className="hk-grid">
-            <div className="hk-card hk-card-signal"><span className="mono">Dates</span><strong>{dateRange}</strong><p>Find a problem, build a real product and show the world what you made.</p></div>
-            <div className="hk-card"><span className="mono">Format</span><strong>{format} / WAT</strong><p>{data.format === 'online' ? 'Join from wherever you build best. Teams, kickoff, mentors and demos happen online.' : 'Build side by side with other builders, mentors and judges.'}</p></div>
-            <div className="hk-card"><span className="mono">Prize pool</span><strong>$1,000</strong><p>One open track. Build anything meaningful and make the strongest case for your idea.</p></div>
+            <div className="hk-card hk-card-signal"><span className="mono">Dates</span><strong>{dateRange}</strong><p>Build, ship and demo.</p></div>
+            <div className="hk-card"><span className="mono">Format</span><strong>{format} / WAT</strong><p>{data.format === 'online' ? 'Kickoff, mentors and demos all online.' : 'Build side by side with mentors and judges.'}</p></div>
+            <div className="hk-card"><span className="mono">Prize pool</span><strong>{track.prize || 'TBA'}</strong><p>One open track. Build anything.</p></div>
           </div>
         </div>
       </section>
 
       <section className="sec" aria-labelledby="track-h">
         <div className="shell">
-          <SectionHead index="02" kicker="The challenge" title="Pick a problem *worth solving.*" id="track-h" lede="Pick a problem that matters and make something people can use." />
-          <article className="hk-track"><div><span className="mono">01 / Open track</span><h2>{track.name}</h2></div><div><p>{track.description}</p><strong>{track.prize || '$1,000'}</strong></div></article>
+          <SectionHead index="02" kicker="The challenge" title="Pick a problem *worth solving.*" id="track-h" />
+          <article className="hk-track"><div><span className="mono">01 / Open track</span><h2>{track.name}</h2></div><div><p>{track.description}</p><strong>{track.prize || 'TBA'}</strong></div></article>
         </div>
       </section>
 

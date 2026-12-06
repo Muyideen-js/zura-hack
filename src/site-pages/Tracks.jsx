@@ -15,22 +15,22 @@ const PODIUM = [
 const AWARDS = ['Best in each track', 'Best design', 'Best beginner team', 'Most creative idea', "People's choice"];
 
 const CRITERIA = [
-  { k: 'Impact', q: 'Does it matter?', a: 'It solves a real problem for real people, and you can explain who it helps.' },
-  { k: 'Execution', q: 'Does it work?', a: 'A working demo beats a perfect slide deck. Show it running live.' },
-  { k: 'Design', q: 'Is it easy to use?', a: 'Clear, thoughtful and pleasant to use, even in an early version.' },
-  { k: 'Pitch', q: 'Can you tell the story?', a: "Explain the problem, your solution and what you'd build next." },
+  { k: 'Impact', q: 'Does it matter?', a: 'It solves a real problem for real people.' },
+  { k: 'Execution', q: 'Does it work?', a: 'A working demo beats a perfect deck.' },
+  { k: 'Design', q: 'Is it easy to use?', a: 'Clear and pleasant to use.' },
+  { k: 'Pitch', q: 'Can you tell the story?', a: "Problem, solution, what's next." },
 ];
 
 const RULES = [
-  ['Teams of 1 to 4 people', 'Build solo or with up to three teammates. You can form teams at the event.'],
-  ['Build during the hackathon', "Ideas, sketches and research are fine beforehand, but write your project's code during the event."],
-  ['Use any tools you like', 'Open-source libraries, APIs, templates and AI tools are all allowed. Mention the big ones in your submission.'],
-  ['One project per team', 'Each team submits one project to one track.'],
-  ['Submit before the deadline', "Late submissions can't be judged, so leave time to package your project."],
-  ['Demo it', 'Every team demos to the judges. In person you demo live; online, a live demo or a recorded video works.'],
-  ['You own what you build', "Your project belongs to your team. Sponsors don't get any rights to it by default."],
-  ['Follow the code of conduct', 'Be respectful to everyone, in the room and online.'],
-  ["Judges' decisions are final", 'Organisers can disqualify teams that break the rules.'],
+  ['Teams of 1 to 4 people', 'Solo or up to three teammates.'],
+  ['Build during the hackathon', "Plan before, code during."],
+  ['Use any tools you like', 'Libraries, APIs and AI tools are allowed.'],
+  ['One project per team', 'One project, one track.'],
+  ['Submit before the deadline', "Late entries aren't judged."],
+  ['Demo it', 'Live, or a recorded video online.'],
+  ['You own what you build', "Your project belongs to your team."],
+  ['Follow the code of conduct', 'Be respectful to everyone.'],
+  ["Judges' decisions are final", 'Rule breakers can be disqualified.'],
 ];
 
 const CHECKLIST = [
@@ -196,7 +196,7 @@ export default function Tracks() {
           <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Tracks and rules</span></Reveal>
           <Words now as="h1" className="ph-title" text="Pick your *problem.*" />
           <div className="ph-foot">
-            <Reveal now as="p" className="ph-lede" delay={0.2}>Everything you need to know about what to build, how you&apos;ll be judged and how to play fair.</Reveal>
+            <Reveal now as="p" className="ph-lede" delay={0.2}>What to build, how it&apos;s judged and the rules.</Reveal>
             <Reveal now className="ph-jump mono" delay={0.3}>
               {[['tracks', 'Tracks'], ['prizes', 'Prizes'], ['judging', 'Judging'], ['rules', 'Rules'], ['submit', 'Submitting']].map(([id, l], k) => (
                 <a key={id} href={`#${id}`}><span>0{k + 1}</span>{l}</a>
@@ -208,14 +208,14 @@ export default function Tracks() {
 
       <section className="sec" id="tracks" aria-labelledby="tr-h">
         <div className="shell">
-          <SectionHead index="01" kicker="Tracks" title="Six tracks. *One* entry." id="tr-h" lede="Every project enters one track. Sponsor tracks and their prizes are added before each event. These ideas are only examples; bring your own." />
+          <SectionHead index="01" kicker="Tracks" title="Six tracks. *One* entry." id="tr-h" lede="Every project enters one track. Ideas are only examples." />
           <Selector />
         </div>
       </section>
 
       <section className="sec" id="prizes" aria-labelledby="pr-h">
         <div className="shell">
-          <SectionHead index="02" kicker="Prizes" title="Real prizes for *real builds.*" id="pr-h" lede="Prize amounts will be announced as sponsors confirm. Every team that ships a working demo is in the running." />
+          <SectionHead index="02" kicker="Prizes" title="Real prizes for *real builds.*" id="pr-h" />
           <div className="podium">
             {PODIUM.map((p, k) => (
               <div className={`pod pod-${p.place}`} key={p.place}>
@@ -256,7 +256,7 @@ export default function Tracks() {
 
       <section className="sec" id="judging" aria-labelledby="jd-h">
         <div className="shell">
-          <SectionHead index="03" kicker="Judging" title="Four questions. *Same* for everyone." id="jd-h" lede="Judges score every project on the same four things. You don't need the most complex project to win." />
+          <SectionHead index="03" kicker="Judging" title="Four questions. *Same* for everyone." id="jd-h" />
           <div className="hacc">
             {CRITERIA.map((c, k) => (
               <button
@@ -281,7 +281,7 @@ export default function Tracks() {
 
       <section className="sec" id="rules" aria-labelledby="ru-h">
         <div className="shell split">
-          <SectionHead index="04" kicker="Rules" title="Play fair, *build boldly.*" id="ru-h" lede="These keep the competition fair for every team. Organisers may update them before the event." align="stack" />
+          <SectionHead index="04" kicker="Rules" title="Play fair, *build boldly.*" id="ru-h" align="stack" />
           <Terminal />
         </div>
       </section>
@@ -289,7 +289,7 @@ export default function Tracks() {
       <section className="sec" id="submit" aria-labelledby="su-h">
         <div className="shell split">
           <div>
-            <SectionHead index="05" kicker="Submitting" title="What to *hand in.*" id="su-h" lede="Have these ready before the deadline. Full submission steps are shared at kickoff." align="stack" />
+            <SectionHead index="05" kicker="Submitting" title="What to *hand in.*" id="su-h" lede="Have these ready before the deadline." align="stack" />
             <Reveal delay={0.2}><Link href="/register" className="btn btn-signal">Register <span aria-hidden="true">&rarr;</span></Link></Reveal>
           </div>
           <Checklist />
