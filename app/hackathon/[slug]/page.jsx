@@ -7,7 +7,15 @@ export const revalidate = 60;
 export async function generateMetadata({ params }) {
   const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const { data: event } = await supabase.from('hackathons').select('name,summary').eq('slug', params.slug).maybeSingle();
-  return { title: event?.name || 'Hackathon', description: event?.summary || 'Zura Hack hackathon' };
+  const title = event?.name || 'Hackathon';
+  const description = event?.summary || 'A Zura Hack hackathon.';
+  return {
+    title,
+    description,
+    alternates: { canonical: `/hackathon/${params.slug}` },
+    openGraph: { title, description, type: 'website', siteName: 'Zura Hack', url: `/hackathon/${params.slug}` },
+    twitter: { card: 'summary_large_image', site: '@zura_hack', title, description },
+  };
 }
 
 export default async function Page({ params }) {

@@ -16,7 +16,7 @@ export const metadata = {
   description,
   icons: { icon: '/favicon.png' },
   openGraph: { title: 'Zura Hack', description, type: 'website', siteName: 'Zura Hack' },
-  twitter: { card: 'summary', site: '@zura_hack', title: 'Zura Hack', description },
+  twitter: { card: 'summary_large_image', site: '@zura_hack', title: 'Zura Hack', description },
 };
 
 export const viewport = { themeColor: '#080808' };
