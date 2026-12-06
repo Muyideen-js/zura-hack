@@ -445,7 +445,7 @@ function Bento() {
             </svg>
             <span className="badge-core" aria-hidden="true">&#9733;</span>
             <h3>Real prizes</h3>
-            <p>Sponsor prizes plus awards in each track.</p>
+            <p>$1,000 to the best build, plus special awards.</p>
           </Reveal>
           <Reveal className="bt bt-net" delay={0.08}>
             <svg viewBox="0 0 300 140" aria-hidden="true" className="net">
@@ -479,7 +479,7 @@ export default function Home() {
 
       <div className="tapes" aria-hidden="true">
         <Marquee className="tape tape-a" items={['In the room', 'Online', 'Build', 'Ship', 'Demo', 'Win']} speed={30} />
-        <Marquee className="tape tape-b" reverse items={['AI and agents', 'Fintech', 'Web3', 'Open source', 'Developer tools', 'Design', 'Social impact']} speed={36} />
+        <Marquee className="tape tape-b" reverse items={['AI and agents', 'Fintech and payments', 'Social impact', 'Two weeks', 'Online', '$1,000 prize']} speed={36} />
       </div>
 
       <Manifesto />
