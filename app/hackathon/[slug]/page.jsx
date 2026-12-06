@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import Hackathon from '../../../src/site-pages/Hackathon.jsx';
 
@@ -17,5 +18,6 @@ export default async function Page({ params }) {
     .eq('slug', params.slug)
     .maybeSingle();
 
+  if (!event) notFound();
   return <Hackathon event={event} />;
 }

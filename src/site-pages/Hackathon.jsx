@@ -1,67 +1,115 @@
 import Link from 'next/link';
-import { Reveal, SectionHead, Words } from '../components/site/Motion.jsx';
-import { EventCountdown, RegistrationStatus } from '../components/site/EventCountdown.jsx';
+import { Reveal, Words } from '../components/site/Motion.jsx';
+import { EventClock, EventStatus, EventTimeline } from '../components/site/EventLive.jsx';
+import EntryPanel from '../components/site/EntryPanel.jsx';
 
-const fallback = {
-  name: 'Zura Hack: Beta Edition',
-  summary: 'An online hackathon for builders everywhere.',
-  description: 'Build something meaningful with developers, designers and founders from anywhere.',
-  status: 'registration_open',
-  starts_at: '2026-12-07T00:00:00+01:00',
-  ends_at: '2026-12-20T23:59:00+01:00',
-  tracks: [{ name: 'Open Build', description: 'Build anything meaningful. Surprise us.', prize: '$1,000' }],
-};
+const FORMATS = { online: 'Online', in_person: 'In-person', both: 'Online + in-person' };
 
-function date(value, options = {}) {
-  return new Intl.DateTimeFormat('en-NG', { timeZone: 'Africa/Lagos', ...options }).format(new Date(value));
+function fmt(value, timezone, options) {
+  return new Intl.DateTimeFormat('en-NG', { timeZone: timezone, ...options }).format(new Date(value));
+}
+
+function tzLabel(timezone) {
+  return timezone === 'Africa/Lagos' ? 'WAT' : timezone;
 }
 
 export default function Hackathon({ event }) {
-  const data = event || fallback;
-  const track = data.tracks?.[0] || fallback.tracks[0];
-  const format = data.format === 'online' ? 'Online' : data.format === 'in_person' ? 'In-person' : 'Online + in-person';
-  const dateRange = `${date(data.starts_at, { day: 'numeric', month: 'short' })} — ${date(data.ends_at, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  const tz = event.timezone || 'Africa/Lagos';
+  const tracks = [...(event.tracks || [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  const prize = tracks.find((t) => t.prize)?.prize || 'TBA';
+  const dates = event.starts_at && event.ends_at
+    ? `${fmt(event.starts_at, tz, { day: 'numeric', month: 'short' })} – ${fmt(event.ends_at, tz, { day: 'numeric', month: 'short', year: 'numeric' })}`
+    : 'TBA';
+
+  const phases = [
+    { label: 'Registration opens', at: event.registration_opens_at },
+    { label: 'Kickoff', at: event.starts_at },
+    { label: 'Registration closes', at: event.registration_closes_at },
+    { label: 'Submissions close', at: event.submission_closes_at },
+    { label: 'Event ends', at: event.ends_at },
+  ]
+    .filter((p) => p.at)
+    .sort((a, b) => new Date(a.at) - new Date(b.at))
+    // Milestones at the same moment share one row.
+    .reduce((rows, p) => {
+      const last = rows[rows.length - 1];
+      if (last && new Date(last.at).getTime() === new Date(p.at).getTime()) last.labels.push(p.label);
+      else rows.push({ at: p.at, labels: [p.label] });
+      return rows;
+    }, [])
+    .map((p) => ({ ...p, when: fmt(p.at, tz, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) }))
+    .concat({ at: null, labels: ['Winners announced'], when: 'After judging' });
+
+  const facts = [
+    ['Team size', '1 to 4 builders'],
+    ['Submission', 'Repo, demo video and short write-up'],
+    ['Judging', 'Impact, execution, design, pitch'],
+    ['Cost', 'Free to join'],
+  ];
+
   return (
-    <main id="main">
-      <section className="ph hk-hero">
-        <div className="shell">
-          <Reveal now className="ph-meta mono"><Link href="/">Home</Link><span>/</span><span>Hackathon</span></Reveal>
-          <Words now as="h1" className="ph-title" text={data.name || fallback.name} />
-          <Reveal now as="p" className="ph-lede" delay={0.2}>{data.summary}</Reveal>
-          <Reveal now className="hk-meta mono" delay={0.3}><span>{format}</span><span>{dateRange}</span><span>WAT</span></Reveal>
-          <EventCountdown startsAt={data.starts_at} endsAt={data.ends_at} />
-          <Reveal now className="row-gap" delay={0.4}>
-            <RegistrationStatus opensAt={data.registration_opens_at} closesAt={data.registration_closes_at} />
-            <a className="btn btn-line btn-lg" href="#details">Explore the event</a>
+    <main id="main" className="ev">
+      <div className="shell">
+        <header className="ev-head">
+          <Reveal now className="ev-crumbs mono">
+            <Link href="/hackathon">Hackathons</Link><span>/</span><span>{event.name}</span>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="sec" id="details" aria-labelledby="details-h">
-        <div className="shell">
-          <SectionHead index="01" kicker="The event" title={data.format === 'online' ? 'Build from *anywhere.*' : 'Build with *builders.*'} id="details-h" lede={data.description} />
-          <div className="hk-grid">
-            <div className="hk-card hk-card-signal"><span className="mono">Dates</span><strong>{dateRange}</strong><p>Build, ship and demo.</p></div>
-            <div className="hk-card"><span className="mono">Format</span><strong>{format} / WAT</strong><p>{data.format === 'online' ? 'Kickoff, mentors and demos all online.' : 'Build side by side with mentors and judges.'}</p></div>
-            <div className="hk-card"><span className="mono">Prize pool</span><strong>{track.prize || 'TBA'}</strong><p>One open track. Build anything.</p></div>
+          <div className="ev-title-row">
+            <Words now as="h1" className="ev-title" text={event.name} />
+            <Reveal now delay={0.2}><EventStatus opensAt={event.registration_opens_at} closesAt={event.registration_closes_at} startsAt={event.starts_at} endsAt={event.ends_at} /></Reveal>
           </div>
-        </div>
-      </section>
+          {event.summary && <Reveal now as="p" className="ev-summary" delay={0.2}>{event.summary}</Reveal>}
+        </header>
 
-      <section className="sec" aria-labelledby="track-h">
-        <div className="shell">
-          <SectionHead index="02" kicker="The challenge" title="Pick a problem *worth solving.*" id="track-h" />
-          <article className="hk-track"><div><span className="mono">01 / Open track</span><h2>{track.name}</h2></div><div><p>{track.description}</p><strong>{track.prize || 'TBA'}</strong></div></article>
-        </div>
-      </section>
+        <Reveal now as="dl" className="ev-spec" delay={0.3}>
+          <div><dt className="mono">Format</dt><dd>{FORMATS[event.format] || 'TBA'}</dd></div>
+          <div><dt className="mono">Dates</dt><dd>{dates}</dd></div>
+          <div><dt className="mono">Prize pool</dt><dd>{prize}</dd></div>
+          <div><dt className="mono">Timezone</dt><dd>{tzLabel(tz)}</dd></div>
+        </Reveal>
 
-      <section className="fin hk-final" aria-labelledby="hk-final-h">
-        <div className="shell">
-          <Words as="h2" id="hk-final-h" className="fin-title" text="Ready to *build?*" />
-          <Reveal as="p" className="fin-copy">Bring an idea, a skill or just the curiosity to start.</Reveal>
-          <Reveal delay={0.2}><Link className="btn btn-signal btn-lg" href="/register">Register for this hackathon <span aria-hidden="true">&rarr;</span></Link></Reveal>
+        <div className="ev-grid">
+          <div className="ev-main">
+            <section className="ev-block" aria-labelledby="ev-clock-h">
+              <h2 id="ev-clock-h" className="ev-label mono"><span>[01]</span> Clock</h2>
+              <EventClock startsAt={event.starts_at} endsAt={event.ends_at} />
+            </section>
+
+            <section className="ev-block" aria-labelledby="ev-time-h">
+              <h2 id="ev-time-h" className="ev-label mono"><span>[02]</span> Timeline</h2>
+              <EventTimeline phases={phases} />
+            </section>
+
+            <section className="ev-block" aria-labelledby="ev-tracks-h">
+              <h2 id="ev-tracks-h" className="ev-label mono"><span>[03]</span> {tracks.length === 1 ? 'Track' : 'Tracks'}</h2>
+              <ol className="ev-tracks">
+                {(tracks.length ? tracks : [{ id: 'tba', name: 'Tracks announcing soon' }]).map((t, i) => (
+                  <Reveal as="li" key={t.id} delay={i * 0.06}>
+                    <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+                    <div><h3>{t.name}</h3>{t.description && <p>{t.description}</p>}</div>
+                    {t.prize && <strong>{t.prize}</strong>}
+                  </Reveal>
+                ))}
+              </ol>
+            </section>
+
+            <section className="ev-block" aria-labelledby="ev-facts-h">
+              <h2 id="ev-facts-h" className="ev-label mono"><span>[04]</span> Good to know</h2>
+              <dl className="ev-facts">
+                {facts.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <div className="ev-links">
+                <Link href="/tracks#rules" className="link-arrow mono">Rules <span aria-hidden="true">&rarr;</span></Link>
+                <Link href="/code-of-conduct" className="link-arrow mono">Code of conduct <span aria-hidden="true">&rarr;</span></Link>
+              </div>
+            </section>
+          </div>
+
+          <aside className="ev-side" aria-label="Join this hackathon">
+            <EntryPanel event={{ id: event.id, slug: event.slug, name: event.name, format: event.format, opensAt: event.registration_opens_at, closesAt: event.registration_closes_at, opensLabel: event.registration_opens_at ? fmt(event.registration_opens_at, tz, { day: 'numeric', month: 'short' }) : null }} />
+          </aside>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

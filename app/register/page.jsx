@@ -1,10 +1,6 @@
-import Register from '../../src/site-pages/Register.jsx';
+import { redirect } from 'next/navigation';
 
-export const metadata = {
-  title: 'Register',
-  description: 'Register for Zura Hack and be first to know when spots open for our in-person and online hackathons.',
-};
-
+// Registration now happens on each hackathon's page after signing up.
 export default function Page() {
-  return <Register />;
+  redirect('/hackathon');
 }
