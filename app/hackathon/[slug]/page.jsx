@@ -19,5 +19,6 @@ export default async function Page({ params }) {
     .maybeSingle();
 
   if (!event) notFound();
-  return <Hackathon event={event} />;
+  const { data: showcase } = await supabase.rpc('hackathon_showcase', { p_slug: params.slug });
+  return <Hackathon event={event} showcase={showcase || { projects: [], winners: [] }} />;
 }

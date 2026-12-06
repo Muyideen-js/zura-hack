@@ -95,3 +95,30 @@ export function EventTimeline({ phases }) {
     </div>
   );
 }
+
+// "3d 4h", "5h 12m", "42s"
+export function shortDuration(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  if (d) return `${d}d ${h}h`;
+  if (h) return `${h}h ${m}m`;
+  if (m) return `${m}m ${s % 60}s`;
+  return `${s}s`;
+}
+
+export function formatWhen(value, timezone = 'Africa/Lagos') {
+  if (!value) return 'TBA';
+  return new Intl.DateTimeFormat('en-NG', { timeZone: timezone, weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(value));
+}
+
+// Where a participant is in the event, for dashboards.
+export function buildPhase(h, now) {
+  if (now === null) return { label: '', tone: '' };
+  const start = h.starts_at ? new Date(h.starts_at).getTime() : null;
+  const close = h.submission_closes_at ? new Date(h.submission_closes_at).getTime() : null;
+  if (h.status === 'completed' || h.status === 'archived') return { label: 'Results published', tone: 'off' };
+  if (close && now > close) return { label: 'Judging in progress', tone: 'off' };
+  if (start && now < start) return { label: `Kickoff in ${shortDuration(start - now)}`, tone: 'soon' };
+  if (close) return { label: `Submissions close in ${shortDuration(close - now)}`, tone: 'live' };
+  return { label: 'Live', tone: 'live' };
+}

@@ -35,7 +35,6 @@ export default function EntryPanel({ event }) {
   const [form, setForm] = useState({ team: 'Looking for a team', format: 'Online', idea: '', agree: false });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [justJoined, setJustJoined] = useState(false);
   const here = `/hackathon/${event.slug}`;
 
   useEffect(() => {
@@ -79,7 +78,6 @@ export default function EntryPanel({ event }) {
       setError(insertError.code === '23505' ? 'This email is already registered for this hackathon.' : 'We could not register you. Please try again.');
       return;
     }
-    setJustJoined(true);
     setRegistration(data);
   }
 
@@ -168,8 +166,8 @@ export default function EntryPanel({ event }) {
                 stamped="sent"
                 data={{ event: event.name, name: profile?.display_name, email: user.email, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: registration.team_preference, format: registration.format }}
               />
-              <p className="mono entry-k">You&apos;re registered{justJoined ? '. See you at kickoff.' : '.'}</p>
-              <Link className="btn btn-line" href="/dashboard">Go to dashboard <span aria-hidden="true">&rarr;</span></Link>
+              <p className="mono entry-k">You&apos;re registered. Form your team and submit from your workspace.</p>
+              <Link className="btn btn-signal" href={`/dashboard/${event.slug}`}>Open your workspace <span aria-hidden="true">&rarr;</span></Link>
             </div>
           )}
         </motion.div>

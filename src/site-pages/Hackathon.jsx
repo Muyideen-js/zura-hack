@@ -13,7 +13,17 @@ function tzLabel(timezone) {
   return timezone === 'Africa/Lagos' ? 'WAT' : timezone;
 }
 
-export default function Hackathon({ event }) {
+function ProjectLinks({ p }) {
+  return (
+    <span className="ev-proj-links mono">
+      {p.demo_url && <a href={p.demo_url} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
+      {p.video_url && <a href={p.video_url} target="_blank" rel="noopener noreferrer">Video ↗</a>}
+      {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener noreferrer">Code ↗</a>}
+    </span>
+  );
+}
+
+export default function Hackathon({ event, showcase = { projects: [], winners: [] } }) {
   const tz = event.timezone || 'Africa/Lagos';
   const tracks = [...(event.tracks || [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   const prize = tracks.find((t) => t.prize)?.prize || 'TBA';
@@ -70,6 +80,23 @@ export default function Hackathon({ event }) {
 
         <div className="ev-grid">
           <div className="ev-main">
+            {showcase.winners.length > 0 && (
+              <section className="ev-block ev-winners" aria-labelledby="ev-win-h">
+                <h2 id="ev-win-h" className="ev-label mono"><span>[★]</span> Winners</h2>
+                <ol>
+                  {showcase.winners.map((w, i) => (
+                    <Reveal as="li" key={`${w.title}-${w.project}`} delay={i * 0.08}>
+                      <span className="mono">{w.title}{w.prize ? ` · ${w.prize}` : ''}</span>
+                      <h3>{w.project}</h3>
+                      <p>{w.tagline}</p>
+                      <span className="mono ev-team">{w.team}</span>
+                      <ProjectLinks p={w} />
+                    </Reveal>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             <section className="ev-block" aria-labelledby="ev-clock-h">
               <h2 id="ev-clock-h" className="ev-label mono"><span>[01]</span> Clock</h2>
               <EventClock startsAt={event.starts_at} endsAt={event.ends_at} />
@@ -103,6 +130,20 @@ export default function Hackathon({ event }) {
                 <Link href="/code-of-conduct" className="link-arrow mono">Code of conduct <span aria-hidden="true">&rarr;</span></Link>
               </div>
             </section>
+
+            {showcase.projects.length > 0 && (
+              <section className="ev-block" aria-labelledby="ev-proj-h">
+                <h2 id="ev-proj-h" className="ev-label mono"><span>[05]</span> Projects · {showcase.projects.length}</h2>
+                <ul className="ev-projects">
+                  {showcase.projects.map((p) => (
+                    <li key={p.id}>
+                      <div><h3>{p.name}</h3>{p.tagline && <p>{p.tagline}</p>}<span className="mono ev-team">{p.team}{p.track ? ` · ${p.track}` : ''}</span></div>
+                      <ProjectLinks p={p} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <aside className="ev-side" aria-label="Join this hackathon">
