@@ -19,7 +19,10 @@ export const metadata = {
   keywords: ['hackathon', 'hackathon Nigeria', 'online hackathon', 'Lagos hackathon', 'developers', 'designers', 'founders', 'Zura Hack'],
   // Google Search Console: set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to the code Google gives you.
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
-  icons: { icon: '/favicon.png' },
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.png', type: 'image/png', sizes: '512x512' }],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: { title: 'Zura Hack', description, type: 'website', siteName: 'Zura Hack' },
   twitter: { card: 'summary_large_image', site: '@zura_hack', title: 'Zura Hack', description },
 };
