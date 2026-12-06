@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import HackerPass, { Choice } from './HackerPass.jsx';
+import CommunityCard from './CommunityCard.jsx';
 import { registrationState, useNow } from './EventLive.jsx';
 import { supabase } from '../../../lib/supabase/browser.js';
 import { useParticipant } from '../../hooks/useParticipant.js';
@@ -34,6 +35,7 @@ export default function EntryPanel({ event }) {
   const [registration, setRegistration] = useState(undefined); // undefined = not checked yet
   const [form, setForm] = useState({ team: 'Looking for a team', format: 'Online', idea: '', agree: false });
   const [team, setTeam] = useState(null); // the team they're actually in, once they're registered
+  const [community, setCommunity] = useState(null); // community chat link, only given to registrants
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const here = `/hackathon/${event.slug}`;
@@ -58,12 +60,13 @@ export default function EntryPanel({ event }) {
   useEffect(() => {
     if (!registration) { setTeam(null); return undefined; }
     let live = true;
+    supabase.rpc('my_community_url', { p_hackathon: event.id }).then(({ data }) => { if (live) setCommunity(data || null); });
     supabase.rpc('my_dashboard').then(({ data }) => {
       const ev = data?.events?.find((x) => x.slug === event.slug);
       if (live) setTeam(ev?.team_name ? { name: ev.team_name, members: ev.members, cap: ev.max_team_size } : null);
     });
     return () => { live = false; };
-  }, [registration, event.slug]);
+  }, [registration, event.slug, event.id]);
 
   async function join(e) {
     e.preventDefault();
@@ -173,6 +176,7 @@ export default function EntryPanel({ event }) {
 
           {view === 'joined' && (
             <div className="entry-joined">
+              <CommunityCard url={community} compact />
               <HackerPass
                 stamped="sent"
                 data={{ event: event.name, name: profile?.display_name, email: user.email, handle: profile?.username, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: team ? `${team.name} · ${team.members}/${team.cap}` : 'None yet', format: registration.format }}

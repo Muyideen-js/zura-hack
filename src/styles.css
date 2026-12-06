@@ -1495,3 +1495,18 @@ input[type="datetime-local"].cs-input { color-scheme: dark; }
 .ws-x-state.ok { color: var(--signal); }
 .ws-x-state.bad { color: #ff8a7a; }
 #p-x-help { margin-top: 6px; font-size: .7rem; }
+
+/* Community invite (registered participants only) */
+.community { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin: 0 0 28px; padding: 24px 28px; background: var(--signal); color: var(--signal-ink); border: 2px solid var(--signal-ink); }
+.community > div { display: grid; gap: 8px; flex: 1 1 320px; }
+.community-k { display: inline-flex; align-items: center; gap: 8px; font-size: .66rem; font-weight: 700; }
+.community-k i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-ink); }
+.community h2 { font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1.1 var(--f-display); letter-spacing: -.03em; }
+.community p { color: rgba(11, 13, 0, .78); font-size: .98rem; }
+.community-btn { background: var(--signal-ink); color: #fff; border-color: var(--signal-ink); }
+.community-btn:hover { background: #000; color: var(--signal); }
+.community.compact { margin: 0 0 16px; padding: 18px; gap: 14px; text-align: left; }
+.community.compact h2 { font-size: 1.15rem; }
+.community.compact .community-btn { width: 100%; justify-content: center; }
+
+.ev-time li em.mono { color: var(--signal-ink); font-weight: 700; }

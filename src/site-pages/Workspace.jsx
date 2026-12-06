@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import CommunityCard from '../components/site/CommunityCard.jsx';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Reveal, Words } from '../components/site/Motion.jsx';
@@ -409,6 +410,8 @@ export default function Workspace({ slug }) {
             Submission deadline: <strong>{formatWhen(h.submission_closes_at, h.timezone)}</strong> · <Link href={`/hackathon/${h.slug}`}>Event page</Link>
           </Reveal>
         </header>
+
+        <CommunityCard url={h.community_url} />
 
         <div className="ws-grid">
           <Reveal now as="section" className="ev-block" delay={0.25} aria-labelledby="ws-team-h">
