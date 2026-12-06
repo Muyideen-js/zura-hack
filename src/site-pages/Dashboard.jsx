@@ -92,7 +92,7 @@ export default function Dashboard() {
                       <span className={`ev-status mono ${phase.tone}`}>{phase.tone === 'live' && <i aria-hidden="true"></i>}{phase.label || '…'}</span>
                       <h3>{ev.name}</h3>
                       <dl>
-                        <div><dt className="mono">Team</dt><dd>{ev.team_name ? `${ev.team_name} · ${ev.members}/4` : 'No team yet'}</dd></div>
+                        <div><dt className="mono">Team</dt><dd>{ev.team_name ? `${ev.team_name} · ${ev.members}/${ev.max_team_size || 4}` : 'No team yet'}</dd></div>
                         <div><dt className="mono">Project</dt><dd>{PROJECT[ev.project_status] || 'Not started'}</dd></div>
                       </dl>
                       <span className="dash-event-go">Open workspace <span aria-hidden="true">&rarr;</span></span>

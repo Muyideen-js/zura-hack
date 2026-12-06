@@ -953,6 +953,7 @@ select.input option { background: var(--ink-2); color: var(--paper); }
 .ev-winners li:first-child { background: var(--signal); color: var(--signal-ink); }
 .ev-winners li:first-child .mono, .ev-winners li:first-child a { color: var(--signal-ink); }
 .ev-winners li > .mono:first-child { color: var(--signal); }
+.ev-winners li:first-child > .mono:first-child { color: var(--signal-ink); font-weight: 600; }
 .ev-winners h3 { font: 600 1.5rem/1.1 var(--f-display); letter-spacing: -.03em; }
 .ev-team { color: var(--dim); }
 .ev-projects { display: grid; }
