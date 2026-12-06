@@ -1,4 +1,4 @@
--- Email redesign around the new "Zura Hack." wordmark (white text, lime full stop).
+-- Email redesign around the zura. logo (header image with text fallback, lime full stop).
 -- Same inputs as before, so every email (welcome, team, submitted, reminder, judge,
 -- results, and the sign-up / sign-in templates) picks it up.
 
@@ -99,7 +99,8 @@ begin
     || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">'
     -- Header: the wordmark
     || '<tr><td class="px" style="background:' || ink || ';padding:30px 44px 28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-    || '<td style="font:800 26px/1 ' || f_sans || ';letter-spacing:-1px;color:#ffffff;"><a href="' || public.email_site() || '" style="color:#ffffff;text-decoration:none;">Zura Hack<span style="color:#d4ff3d;">.</span></a></td>'
+    || '<td style="font:800 28px/1 ' || f_sans || ';letter-spacing:-1px;color:#ffffff;"><a href="' || public.email_site() || '" style="color:#ffffff;text-decoration:none;">'
+    || '<img src="' || public.email_site() || '/brand/zura-email.png" width="106" height="50" alt="zura." style="display:block;border:0;outline:none;width:106px;height:50px;font:800 28px/50px ' || f_sans || ';color:#ffffff;"></a></td>'
     || '<td class="hide-sm" align="right" style="font:600 10px/1 ' || f_mono || ';letter-spacing:1.6px;text-transform:uppercase;color:#8b8a84;">Build &middot; Ship &middot; Demo</td>'
     || '</tr></table></td></tr>'
     || '<tr><td style="background:#d4ff3d;height:4px;line-height:4px;font-size:0;">&nbsp;</td></tr>'
@@ -113,7 +114,7 @@ begin
     || '</table></td></tr>'
     -- Footer
     || '<tr><td class="px" style="padding:28px 44px 0;">'
-    || '<div style="font:800 16px/1 ' || f_sans || ';letter-spacing:-0.5px;color:#3d3d3a;">Zura Hack<span style="color:#7a9a00;">.</span></div>'
+    || '<div style="font:800 18px/1 ' || f_sans || ';letter-spacing:-0.6px;color:#3d3d3a;">zura<span style="color:#7a9a00;">.</span></div>'
     || '<div style="padding-top:12px;font:400 12px/1.6 ' || f_sans || ';color:#8b8a84;">' || public.h(coalesce(p ->> 'reason', 'You are getting this email because you have a Zura Hack account.')) || '</div>'
     || '<div style="padding-top:10px;font:600 12px/1.6 ' || f_sans || ';color:#8b8a84;">'
     || '<a href="' || public.email_site() || '" style="color:#5d5c57;text-decoration:none;">zura.com.ng</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;'
