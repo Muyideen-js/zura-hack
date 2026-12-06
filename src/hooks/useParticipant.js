@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase/browser.js';
 
-// Current signed-in participant and their profile. `onboarded` is true once the profile form is done.
+// Current signed-in participant and their profile. `onboarded` is true once the profile form is done
+// (including a username, which older accounts may still need to pick).
 export function useParticipant() {
   const [state, setState] = useState({ loading: true, user: null, profile: null });
 
@@ -12,7 +13,7 @@ export function useParticipant() {
     if (!data.user) { setState({ loading: false, user: null, profile: null }); return; }
     const { data: profile } = await supabase
       .from('profiles')
-      .select('display_name,email,phone,craft,level,skills,bio,onboarded_at')
+      .select('display_name,username,email,phone,craft,level,skills,bio,onboarded_at')
       .eq('id', data.user.id)
       .maybeSingle();
     setState({ loading: false, user: data.user, profile });
@@ -27,7 +28,7 @@ export function useParticipant() {
     return () => listener.subscription.unsubscribe();
   }, [load]);
 
-  return { ...state, onboarded: Boolean(state.profile?.onboarded_at), refresh: load };
+  return { ...state, onboarded: Boolean(state.profile?.onboarded_at && state.profile?.username), refresh: load };
 }
 
 // Only allow same-site relative paths as post-login destinations.

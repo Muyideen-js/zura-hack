@@ -163,6 +163,9 @@ em, .serif { font-style: normal; color: var(--signal); }
 .hdr-nav a:hover, .hdr-nav a[aria-current="page"] { color: var(--paper); }
 .hdr-nav a:hover::before, .hdr-nav a:hover::after, .hdr-nav a[aria-current="page"]::before, .hdr-nav a[aria-current="page"]::after { opacity: 1; }
 .hdr-actions { display: flex; align-items: center; gap: 10px; }
+.hdr-signin { padding: 8px 6px; font-size: 12px; color: var(--mute); text-decoration: none; transition: color .2s; }
+.hdr-signin:hover, .hdr-signin:focus-visible { color: var(--paper); }
+@media (max-width: 520px) { .hdr-signin { display: none; } }
 .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink-3); border: 1px solid var(--rule-2); padding: 10px 16px; cursor: pointer; transition: background .3s, color .3s; }
 .menu-btn:hover { background: var(--paper); color: var(--ink); }
 .menu-lines { display: grid; gap: 4px; width: 16px; }
@@ -767,6 +770,14 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .pf-pass { position: sticky; top: calc(var(--hdr) + 20px); }
 .pf-saved { color: var(--signal); }
+.pf-handle { position: relative; }
+.pf-handle > span { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: var(--dim); pointer-events: none; }
+.pf-handle .input { width: 100%; padding-left: 22px; }
+.pf-handle.ok .input { border-bottom-color: var(--signal); }
+.pf-handle.taken .input, .pf-handle.invalid .input { border-bottom-color: #ff8a7a; }
+.pf-note { font-size: 11px; color: var(--dim); }
+.pf-note.ok { color: var(--signal); }
+.pf-note.taken, .pf-note.invalid { color: #ff8a7a; }
 .pf-wait { color: var(--dim); }
 .pf-empty { display: grid; gap: 24px; justify-items: start; }
 .hks { min-height: 70svh; padding-block: calc(var(--hdr) + clamp(36px, 5vw, 64px)) clamp(64px, 8vw, 110px); }
@@ -801,6 +812,8 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .auth-card { padding: clamp(26px, 4vw, 52px); border: 1px solid var(--rule); background: var(--ink-2); }
 .auth-card form { display: grid; gap: 16px; }
 .auth-help { color: var(--dim); font-size: .88rem; }
+.auth-switch { padding-top: 14px; border-top: 1px solid var(--rule); color: var(--dim); font-size: .88rem; }
+.auth-switch a, .auth-card .rg-error a { color: var(--signal); text-underline-offset: 3px; }
 .auth-message { display: grid; gap: 18px; }
 .auth-message > span { color: var(--signal); }
 .auth-message h2, .dash-empty h1 { font: 600 clamp(1.6rem, 3.4vw, 2.6rem)/1.05 var(--f-display); letter-spacing: -.04em; }

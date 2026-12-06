@@ -46,7 +46,12 @@ export default function Header() {
           <div className="hdr-actions">
             {!loading && user
               ? <Link href="/dashboard" className="btn btn-signal btn-sm">Dashboard</Link>
-              : <Link href="/auth" className="btn btn-signal btn-sm">Sign up</Link>}
+              : (
+                <>
+                  <Link href="/signin" className="hdr-signin mono">Sign in</Link>
+                  <Link href="/auth" className="btn btn-signal btn-sm">Sign up</Link>
+                </>
+              )}
             <button type="button" className="menu-btn mono" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((o) => !o)}>
               <span className="menu-lines" aria-hidden="true"><i></i><i></i></span>
               {open ? 'Close' : 'Menu'}
@@ -88,6 +93,7 @@ export default function Header() {
               </nav>
               <motion.div className="menu-side mono" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
                 <p>In-person + online hackathons for developers, designers and founders.</p>
+                {!loading && !user && <Link href="/signin">Sign in to your account &rarr;</Link>}
                 <a href="mailto:hack@zura.com.ng">hack@zura.com.ng</a>
                 <a href="https://x.com/zura_hack" target="_blank" rel="noopener">X / @zura_hack</a>
               </motion.div>
