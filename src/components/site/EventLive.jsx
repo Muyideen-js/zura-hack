@@ -23,11 +23,13 @@ export function registrationState(now, opensAt, closesAt) {
   return 'open';
 }
 
-export function EventStatus({ opensAt, closesAt, startsAt, endsAt }) {
+export function EventStatus({ opensAt, closesAt, startsAt, endsAt, status }) {
   const now = useNow();
   let label = 'Loading';
   let tone = '';
-  if (now !== null) {
+  if (status === 'completed' || status === 'archived') { label = 'Results out'; tone = 'off'; }
+  else if (status === 'judging') { label = 'Judging'; tone = 'off'; }
+  else if (now !== null) {
     if (endsAt && now >= t(endsAt)) { label = 'Ended'; tone = 'off'; }
     else if (startsAt && now >= t(startsAt)) { label = 'Live now'; tone = 'live'; }
     else {

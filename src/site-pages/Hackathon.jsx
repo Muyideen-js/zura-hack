@@ -94,7 +94,7 @@ export default function Hackathon({ event, criteria = [], showcase = { projects:
           </Reveal>
           <div className="ev-title-row">
             <Words now as="h1" className="ev-title" text={event.name} />
-            <Reveal now delay={0.2}><EventStatus opensAt={event.registration_opens_at} closesAt={event.registration_closes_at} startsAt={event.starts_at} endsAt={event.ends_at} /></Reveal>
+            <Reveal now delay={0.2}><EventStatus status={event.status} opensAt={event.registration_opens_at} closesAt={event.registration_closes_at} startsAt={event.starts_at} endsAt={event.ends_at} /></Reveal>
           </div>
           {event.summary && <Reveal now as="p" className="ev-summary" delay={0.2}>{event.summary}</Reveal>}
         </header>
