@@ -15,7 +15,8 @@ declare
 begin
   -- Community invite: first thing after the intro
   if coalesce(p ->> 'community_url', '') <> '' then
-    body := body || '<tr><td class="px" style="' || pad || 'padding-top:28px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#d4ff3d;border-collapse:collapse;"><tr><td style="padding:24px 24px 26px;">'
+    -- full card width, edge to edge
+    body := body || '<tr><td style="padding-top:30px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#d4ff3d;border-collapse:collapse;"><tr><td class="px" style="padding:28px 44px 30px;">'
       || '<div style="font:700 10px/1.4 ' || f_mono || ';letter-spacing:1.6px;text-transform:uppercase;color:' || ink || ';">Do this first</div>'
       || '<div style="font:800 21px/1.25 ' || f_sans || ';letter-spacing:-0.4px;color:' || ink || ';padding-top:8px;">Join the WhatsApp community</div>'
       || '<div style="font:400 15px/1.55 ' || f_sans || ';color:#2a2d12;padding-top:6px;">' || public.h(coalesce(nullif(p ->> 'community_text', ''), 'Announcements, team matching and help from the organizers all happen here. Join now so you don''t miss anything.')) || '</div>'

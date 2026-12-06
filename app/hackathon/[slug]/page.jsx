@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import Hackathon from '../../../src/site-pages/Hackathon.jsx';
+import { JsonLd, eventSchema } from '../../../lib/seo.jsx';
 
 export const revalidate = 60;
 
@@ -31,5 +32,10 @@ export default async function Page({ params }) {
     supabase.rpc('hackathon_showcase', { p_slug: params.slug }),
     supabase.from('rubrics').select('name,description,weight,position').eq('hackathon_id', event.id).order('position'),
   ]);
-  return <Hackathon event={event} criteria={criteria || []} showcase={showcase || { projects: [], winners: [] }} />;
+  return (
+    <>
+      <JsonLd data={eventSchema(event)} />
+      <Hackathon event={event} criteria={criteria || []} showcase={showcase || { projects: [], winners: [] }} />
+    </>
+  );
 }
