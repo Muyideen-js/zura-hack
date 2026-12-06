@@ -27,7 +27,7 @@ const RULES = [
   ['Use any tools you like', 'Libraries, APIs and AI tools are allowed.'],
   ['One project per team', 'One project, one track.'],
   ['Submit before the deadline', "Late entries aren't judged."],
-  ['Demo it', 'Live, or a recorded video online.'],
+  ['Post your demo on X', 'With #zurahack, tagging @zura_hack.'],
   ['You own what you build', "Your project belongs to your team."],
   ['Follow the code of conduct', 'Be respectful to everyone.'],
   ["Judges' decisions are final", 'Rule breakers can be disqualified.'],
@@ -38,7 +38,7 @@ const CHECKLIST = [
   'Link to your code repository',
   "The track you're entering",
   'Names of everyone on your team',
-  'A short demo video (2 minutes or less)',
+  'Your demo video posted on X with #zurahack, tagging @zura_hack',
   'Screenshots or a live link, if you have one',
 ];
 

@@ -156,6 +156,7 @@ export default function Judge() {
                   {project.tagline && <p className="jd-tagline">{project.tagline}</p>}
                   <div className="row-gap">
                     {project.repo_url && <a className="btn btn-line btn-sm" href={project.repo_url} target="_blank" rel="noopener noreferrer">Code ↗</a>}
+                    {project.x_post_url && <a className="btn btn-line btn-sm" href={project.x_post_url} target="_blank" rel="noopener noreferrer">Demo on X ↗</a>}
                     {project.video_url && <a className="btn btn-line btn-sm" href={project.video_url} target="_blank" rel="noopener noreferrer">Video ↗</a>}
                     {project.demo_url && <a className="btn btn-line btn-sm" href={project.demo_url} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
                   </div>

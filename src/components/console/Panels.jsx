@@ -293,6 +293,8 @@ export function Results({ h, ov, refresh, onStage }) {
                     <strong>{p.name}{p.status === 'winner' && <em className="mono">Winner</em>}</strong>
                     <span className="mono">{p.team}{p.track ? ` · ${p.track}` : ''} · {p.judged} judge{p.judged === 1 ? '' : 's'}</span>
                     <span className="cs-links">
+                      {p.x_post_url && <a href={p.x_post_url} target="_blank" rel="noopener noreferrer">X post ↗</a>}
+                      {p.x_post_url && <XCheck p={p} onDone={refresh} />}
                       {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener noreferrer">Code ↗</a>}
                       {p.video_url && <a href={p.video_url} target="_blank" rel="noopener noreferrer">Video ↗</a>}
                       {p.demo_url && <a href={p.demo_url} target="_blank" rel="noopener noreferrer">Live ↗</a>}
@@ -348,5 +350,28 @@ export function Results({ h, ov, refresh, onStage }) {
         </div>
       </div>
     </>
+  );
+}
+
+// Whether the team's X post had the hashtag and mention, with a re-check.
+function XCheck({ p, onDone }) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const label = p.x_verified === true ? 'Tag ✓' : p.x_verified === false ? 'Tag missing' : 'Not checked';
+  async function recheck() {
+    setBusy(true); setNote('');
+    try {
+      const r = await call('admin_recheck_x', { p_project: p.id });
+      if (r.status === 'unreachable') setNote('X did not respond');
+      await onDone();
+    } catch (e) { setNote(e.message); }
+    setBusy(false);
+  }
+  return (
+    <span className={`cs-xcheck mono ${p.x_verified === true ? 'ok' : p.x_verified === false ? 'bad' : ''}`}>
+      {label}{p.x_media === false ? ' · no video' : ''}
+      <button type="button" onClick={recheck} disabled={busy}>{busy ? 'Checking…' : 'Recheck'}</button>
+      {note && <span role="status"> {note}</span>}
+    </span>
   );
 }

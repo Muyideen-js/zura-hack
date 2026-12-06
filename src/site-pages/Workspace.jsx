@@ -214,7 +214,7 @@ function TeamView({ ws, onChange }) {
 
 /* ----------------------------- project ---------------------------- */
 
-const EMPTY = { name: '', tagline: '', description: '', repo_url: '', demo_url: '', video_url: '', track_id: '' };
+const EMPTY = { name: '', tagline: '', description: '', repo_url: '', demo_url: '', video_url: '', x_post_url: '', track_id: '' };
 
 function ProjectPanel({ ws, now, onChange }) {
   const project = ws.project;
@@ -238,6 +238,13 @@ function ProjectPanel({ ws, now, onChange }) {
   const show = (k) => fields[k] !== 'off';
   const opt = (k, extra) => (fields[k] === 'optional' ? <span className="opt">optional{extra ? `, ${extra}` : ''}</span> : extra ? <span className="opt">{extra}</span> : null);
   const mins = ws.hackathon.video_max_minutes;
+  const tag = ws.hackathon.x_hashtag || 'zurahack';
+  const handle = ws.hackathon.x_handle || 'zura_hack';
+  const xText = [form.name.trim() && `${form.name.trim()}${form.tagline.trim() ? `: ${form.tagline.trim()}` : ''}`, `Built at ${ws.hackathon.name}.`, `#${tag} @${handle}`].filter(Boolean).join('\n\n');
+  const xIntent = `https://x.com/intent/post?text=${encodeURIComponent(xText)}`;
+  const xState = project?.x_post_url && project.x_post_url === form.x_post_url
+    ? project.x_verified === true ? ['ok', 'Checked: tag and mention found'] : project.x_verified === false ? ['bad', `Missing #${tag} or @${handle}`] : project.x_checked_at ? ['wait', "X didn't respond, we'll check again"] : null
+    : null;
 
   async function save(submit) {
     setBusy(submit ? 'submit' : 'save'); setError(''); setSaved('');
@@ -259,6 +266,7 @@ function ProjectPanel({ ws, now, onChange }) {
           {project.repo_url && <a className="link-arrow mono" href={project.repo_url} target="_blank" rel="noopener noreferrer">Code ↗</a>}
           {project.demo_url && <a className="link-arrow mono" href={project.demo_url} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
           {project.video_url && <a className="link-arrow mono" href={project.video_url} target="_blank" rel="noopener noreferrer">Video ↗</a>}
+          {project.x_post_url && <a className="link-arrow mono" href={project.x_post_url} target="_blank" rel="noopener noreferrer">X post ↗</a>}
         </div>
         <p className="ws-dim">Submissions are closed.</p>
       </div>
@@ -297,6 +305,19 @@ function ProjectPanel({ ws, now, onChange }) {
           <textarea id="p-desc" className="input" rows={5} maxLength={4000} placeholder="The problem, your solution, the stack and what's next." value={form.description} onChange={set('description')} />
         </div>
       )}
+      {show('x_post') && (
+        <div className="field ws-xpost">
+          <label htmlFor="p-x">Demo post on X {opt('x_post')}</label>
+          <ol className="ws-x-steps">
+            <li><span className="mono">01</span><span>Record a demo video{mins ? `, ${mins} minute${mins === 1 ? '' : 's'} or less` : ''}.</span></li>
+            <li><span className="mono">02</span><span>Post it on X with <strong>#{tag}</strong> and tag <strong>@{handle}</strong>. Keep the post public.</span></li>
+            <li><span className="mono">03</span><span>Paste the link to your post here.</span></li>
+          </ol>
+          <a className="link-arrow mono ws-x-open" href={xIntent} target="_blank" rel="noopener noreferrer">Start the post on X ↗</a>
+          <input id="p-x" className="input" type="url" placeholder={`https://x.com/yourname/status/…`} value={form.x_post_url} onChange={set('x_post_url')} aria-describedby="p-x-help" />
+          <p id="p-x-help" className="ws-dim mono">{xState ? <span className={`ws-x-state ${xState[0]}`}>{xState[1]}</span> : 'We check the post for the hashtag and the tag when you submit.'}</p>
+        </div>
+      )}
       {show('repo') && (
         <div className="field">
           <label htmlFor="p-repo">Code repository {opt('repo')}</label>
@@ -305,7 +326,7 @@ function ProjectPanel({ ws, now, onChange }) {
       )}
       {show('video') && (
         <div className="field">
-          <label htmlFor="p-video">Demo video {opt('video', mins ? `${mins} minute${mins === 1 ? '' : 's'} or less` : '')}</label>
+          <label htmlFor="p-video">Demo video link {opt('video', mins && !show('x_post') ? `${mins} minute${mins === 1 ? '' : 's'} or less` : '')}</label>
           <input id="p-video" className="input" type="url" placeholder="https://youtu.be/…" value={form.video_url} onChange={set('video_url')} />
         </div>
       )}

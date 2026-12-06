@@ -17,6 +17,7 @@ function ProjectLinks({ p }) {
   return (
     <span className="ev-proj-links mono">
       {p.demo_url && <a href={p.demo_url} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
+      {p.x_post_url && <a href={p.x_post_url} target="_blank" rel="noopener noreferrer">Demo on X ↗</a>}
       {p.video_url && <a href={p.video_url} target="_blank" rel="noopener noreferrer">Video ↗</a>}
       {p.repo_url && <a href={p.repo_url} target="_blank" rel="noopener noreferrer">Code ↗</a>}
     </span>
@@ -30,10 +31,11 @@ function teamSize(min = 1, max = 4) {
   return `${min} to ${max} builders`;
 }
 
-function submissionText(fields = {}, mins) {
-  const f = { tagline: 'required', description: 'required', repo: 'required', video: 'required', demo: 'optional', ...fields };
+function submissionText(fields = {}, mins, tag = 'zurahack', handle = 'zura_hack') {
+  const f = { tagline: 'required', description: 'required', repo: 'required', video: 'required', demo: 'optional', x_post: 'off', ...fields };
   const parts = [
     f.repo === 'required' && 'code repo',
+    f.x_post === 'required' && `demo video posted on X${mins ? ` (${mins} min max)` : ''} with #${tag}, tagging @${handle}`,
     f.video === 'required' && `demo video${mins ? ` (${mins} min max)` : ''}`,
     f.demo === 'required' && 'live link',
     f.description === 'required' && 'write-up',
@@ -80,7 +82,7 @@ export default function Hackathon({ event, criteria = [], showcase = { projects:
 
   const facts = [
     ['Team size', teamSize(event.min_team_size, event.max_team_size)],
-    ['Submission', submissionText(event.submission_fields, event.video_max_minutes)],
+    ['Submission', submissionText(event.submission_fields, event.video_max_minutes, event.x_hashtag, event.x_handle)],
     ['Judging', criteria.length ? criteria.map((c) => c.name).join(', ') : 'Announced before kickoff'],
     ['Cost', 'Free to join'],
   ];
