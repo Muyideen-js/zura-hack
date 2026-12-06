@@ -1,0 +1,6 @@
+<svg version="1.2" baseProfile="tiny-ps" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Zura Hack</title>
+  <rect width="512" height="512" fill="#0b0b0b"/>
+  <path fill="#ffffff" d="M126 150h206v50L195 312h137v50H126v-50l137-112H126z"/>
+  <circle cx="371" cy="336" r="27" fill="#d4ff3d"/>
+</svg>
