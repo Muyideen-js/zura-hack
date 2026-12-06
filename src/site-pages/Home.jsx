@@ -68,6 +68,7 @@ function Hero() {
       <div className="shell hh-inner">
 
         <div className="hh-main">
+          <Reveal now as="p" className="hh-kicker mono" delay={0.3}><span>Zura Hack</span> · Hackathons in Nigeria</Reveal>
           <Words now as="h1" className="hh-title" delay={0.45} stagger={0.06} text="Build real products, *in the room or online.*" />
           <Reveal now as="p" className="hh-sub" delay={0.9}>Hackathons for developers, designers and founders.</Reveal>
         </div>
