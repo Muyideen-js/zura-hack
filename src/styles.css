@@ -1512,3 +1512,6 @@ input[type="datetime-local"].cs-input { color-scheme: dark; }
 .ev-time li em.mono { color: var(--signal-ink); font-weight: 700; }
 
 .pod-prize { font: 700 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--f-display); letter-spacing: -.03em; color: var(--signal); }
+
+.hh-kicker { margin-bottom: 18px; color: var(--mute); font-size: .72rem; }
+.hh-kicker span { color: var(--signal); }
