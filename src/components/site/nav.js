@@ -4,4 +4,5 @@ export const NAV = [
   { href: '/sponsors', label: 'Sponsors' },
   { href: '/hackathon', label: 'Hackathons' },
   { href: '/code-of-conduct', label: 'Code of conduct' },
+  { href: '/dashboard', label: 'Dashboard' },
 ];
