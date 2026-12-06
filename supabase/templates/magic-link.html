@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><title>Your sign-in link.</title></head>
+<body style="margin:0;padding:0;background:#f3f2ed;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f2ed;padding:32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#080808;color:#f3f2ed;font-family:Helvetica,Arial,sans-serif;">
+        <tr><td style="padding:28px 32px 0;font:700 18px/1 Helvetica,Arial,sans-serif;letter-spacing:-0.3px;">Zura Hack</td></tr>
+        <tr><td style="padding:36px 32px 0;font:400 12px/1 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase;color:#d4ff3d;">Sign in</td></tr>
+        <tr><td style="padding:14px 32px 0;font:700 30px/1.1 Helvetica,Arial,sans-serif;letter-spacing:-0.8px;">Your sign-in link.</td></tr>
+        <tr><td style="padding:16px 32px 0;font:400 16px/1.6 Helvetica,Arial,sans-serif;color:#bdbcb6;">Tap the button to sign in to Zura Hack. No password needed.</td></tr>
+        <tr><td style="padding:28px 32px 0;">
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#d4ff3d;color:#0b0d00;padding:15px 24px;font:700 16px/1 Helvetica,Arial,sans-serif;text-decoration:none;">Sign in &rarr;</a>
+        </td></tr>
+        <tr><td style="padding:24px 32px 0;font:400 13px/1.6 Helvetica,Arial,sans-serif;color:#8a8984;">This link works once and expires in 1 hour.</td></tr>
+        <tr><td style="padding:32px;font:400 12px/1.6 'Courier New',monospace;color:#6b6a66;border-top:1px solid #222;margin-top:32px;">
+          Sent to {{ .Email }}. If you didn&#39;t ask for this, you can ignore it.<br>Zura Hack &middot; zura.com.ng
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
