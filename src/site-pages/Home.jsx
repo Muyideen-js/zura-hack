@@ -98,7 +98,7 @@ function Hero() {
           </Reveal>
           <Reveal now className="hh-cta" delay={1.25}>
             <Magnetic>
-              <Link href="/register" className="btn btn-signal btn-lg" data-cursor="Go">Register <span aria-hidden="true">&rarr;</span></Link>
+              <Link href="/hackathon" className="btn btn-signal btn-lg" data-cursor="Go">Join a hackathon <span aria-hidden="true">&rarr;</span></Link>
             </Magnetic>
             <Link href="/sponsors" className="btn btn-line btn-lg">Partner with us</Link>
           </Reveal>
@@ -531,8 +531,8 @@ export default function Home() {
           <Reveal as="p" className="fin-copy" delay={0.2}>Spots are limited. Register early.</Reveal>
           <Reveal className="fin-actions" delay={0.3}>
             <Magnetic strength={0.45}>
-              <Link href="/register" className="orb" data-cursor="Join">
-                <span>Register<br />now</span>
+              <Link href="/hackathon" className="orb" data-cursor="Join">
+                <span>Join<br />now</span>
               </Link>
             </Magnetic>
             <a className="btn btn-line" href="https://x.com/zura_hack" target="_blank" rel="noopener">Follow @zura_hack</a>

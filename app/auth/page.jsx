@@ -1,8 +1,8 @@
 import AuthForm from '../../src/site-pages/AuthForm.jsx';
 
 export const metadata = {
-  title: 'Sign in',
-  description: 'Sign in to your Zura Hack participant account.',
+  title: 'Sign up',
+  description: 'Create your Zura Hack account or sign in.',
 };
 
 export default function Page() {
