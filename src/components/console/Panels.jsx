@@ -189,7 +189,7 @@ export function Participants({ h }) {
   useEffect(() => { setRows(null); call('admin_registrations', { p_hackathon: h.id }).then(setRows).catch((e) => setError(e.message)); }, [h.id]);
   const shown = useMemo(() => (rows || [])
     .filter((r) => filter === 'all' || (filter === 'team' ? r.team : !r.team))
-    .filter((r) => !q || `${r.name} ${r.email} ${r.team || ''} ${r.role}`.toLowerCase().includes(q.toLowerCase())), [rows, q, filter]);
+    .filter((r) => !q || `${r.name} ${r.email} ${r.team || ''} ${r.role} ${r.discord_username || ''}`.toLowerCase().includes(q.toLowerCase())), [rows, q, filter]);
   if (error) return <p className="cs-error">{error}</p>;
   return (
     <>
@@ -206,12 +206,13 @@ export function Participants({ h }) {
       </div>
       <div className="cs-table-wrap">
         <table className="cs-table">
-          <thead><tr><th>Name</th><th>Email</th><th>Craft</th><th>Level</th><th>Team</th><th>Joined</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Craft</th><th>Level</th><th>Team</th><th>Discord</th><th>Joined</th></tr></thead>
           <tbody>
             {shown.map((r) => (
               <tr key={r.email}>
                 <td><strong>{r.name}</strong></td><td className="mono">{r.email}</td><td>{r.role}</td><td>{r.level}</td>
                 <td>{r.team || <span className="cs-dim">No team</span>}</td>
+                <td>{r.discord_username || <span className="cs-dim">Not connected</span>}</td>
                 <td className="mono">{new Date(r.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td>
               </tr>
             ))}
