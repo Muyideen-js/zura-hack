@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import HackerPass, { Choice } from './HackerPass.jsx';
 import CommunityCard from './CommunityCard.jsx';
+import DiscordCard from './DiscordCard.jsx';
 import { registrationState, useNow } from './EventLive.jsx';
 import { supabase } from '../../../lib/supabase/browser.js';
 import { useParticipant } from '../../hooks/useParticipant.js';
@@ -29,7 +30,7 @@ function Steps({ at }) {
   );
 }
 
-export default function EntryPanel({ event }) {
+export default function EntryPanel({ event, discordInvite }) {
   const now = useNow();
   const { loading, user, profile, onboarded } = useParticipant();
   const [registration, setRegistration] = useState(undefined); // undefined = not checked yet
@@ -106,7 +107,7 @@ export default function EntryPanel({ event }) {
   }
 
   return (
-    <div className="entry">
+    <div className="entry" id="join">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.35, ease: EASE }}>
           {view === 'loading' && <div className="entry-card entry-loading" aria-busy="true"><span className="mono">Checking your spot…</span></div>}
@@ -177,6 +178,7 @@ export default function EntryPanel({ event }) {
           {view === 'joined' && (
             <div className="entry-joined">
               <CommunityCard url={community} compact />
+              {discordInvite && <DiscordCard registrationId={registration.id} invite={discordInvite} />}
               <HackerPass
                 stamped="sent"
                 data={{ event: event.name, name: profile?.display_name, email: user.email, handle: profile?.username, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: team ? `${team.name} · ${team.members}/${team.cap}` : 'None yet', format: registration.format }}

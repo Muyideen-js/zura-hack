@@ -48,7 +48,7 @@ function submissionText(fields = {}, mins, tag = 'zurahack', handle = 'zura_hack
 // One rule per line; leading bullets or numbers are dropped.
 const ruleLines = (rules) => (rules || '').split(/\r?\n/).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '').trim()).filter(Boolean);
 
-export default function Hackathon({ event, criteria = [], showcase = { projects: [], winners: [] } }) {
+export default function Hackathon({ event, discordInvite, criteria = [], showcase = { projects: [], winners: [] } }) {
   const tz = event.timezone || 'Africa/Lagos';
   const tracks = [...(event.tracks || [])].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
   const prize = event.prize_pool || tracks.find((t) => t.prize)?.prize || 'TBA';
@@ -219,7 +219,7 @@ export default function Hackathon({ event, criteria = [], showcase = { projects:
           </div>
 
           <aside className="ev-side" aria-label="Join this hackathon">
-            <EntryPanel event={{ id: event.id, slug: event.slug, name: event.name, format: event.format, opensAt: event.registration_opens_at, closesAt: event.registration_closes_at, opensLabel: event.registration_opens_at ? fmt(event.registration_opens_at, tz, { day: 'numeric', month: 'short' }) : null }} />
+            <EntryPanel discordInvite={discordInvite} event={{ id: event.id, slug: event.slug, name: event.name, format: event.format, opensAt: event.registration_opens_at, closesAt: event.registration_closes_at, opensLabel: event.registration_opens_at ? fmt(event.registration_opens_at, tz, { day: 'numeric', month: 'short' }) : null }} />
           </aside>
         </div>
       </div>

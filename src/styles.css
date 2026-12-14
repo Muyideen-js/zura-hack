@@ -766,7 +766,7 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .entry-card h2 { font: 600 1.6rem/1.08 var(--f-display); letter-spacing: -.03em; }
 .entry-card > p { color: var(--mute); }
 .entry-card .btn { justify-content: space-between; }
-.entry-card .rg-error { margin-top: 0; min-height: 0; }
+.entry-card .rg-error { margin-top: 0; min-height: 0; color: #ff8a7a; }
 .entry-card .rg-error:empty { display: none; }
 .entry-card .card-opt { padding: 12px 14px; }
 .entry-k { color: var(--signal); }
@@ -779,6 +779,9 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .entry-steps li.done span { color: var(--signal); }
 .entry-steps li.now { background: var(--signal); color: var(--signal-ink); }
 .entry-joined { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.entry-joined .discord { width: 100%; text-align: left; }
+.entry { scroll-margin-top: 110px; }
+.discord b { color: var(--paper); overflow-wrap: anywhere; }
 .entry-joined .pass-stage { padding: 0; }
 .entry-joined .btn { width: 100%; justify-content: space-between; }
 /* profile */
