@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { createClient } from '@supabase/supabase-js';
 import Hackathon from '../../../src/site-pages/Hackathon.jsx';
-import { DISCORD_EVENT, DISCORD_INVITE, discordConfig } from '../../../lib/discord.js';
+import { DISCORD_EVENT, discordConfig } from '../../../lib/discord.js';
 import { JsonLd, eventSchema } from '../../../lib/seo.jsx';
 
 export const revalidate = 60;
@@ -36,7 +36,7 @@ export default async function Page({ params }) {
   return (
     <>
       <JsonLd data={eventSchema(event)} />
-      <Hackathon discordInvite={event.slug === DISCORD_EVENT && discordConfig() ? DISCORD_INVITE : null} event={event} criteria={criteria || []} showcase={showcase || { projects: [], winners: [] }} />
+      <Hackathon discord={event.slug === DISCORD_EVENT && Boolean(discordConfig())} event={event} criteria={criteria || []} showcase={showcase || { projects: [], winners: [] }} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DISCORD_EVENT, DISCORD_INVITE } from '../../lib/discord.js';
+import { DISCORD_EVENT, DISCORD_INVITE } from '../../lib/discord-public.js';
 
 export const metadata = { title: 'Connect Discord', robots: { index: false, follow: true } };
 

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import CommunityCard from '../components/site/CommunityCard.jsx';
+import DiscordCard from '../components/site/DiscordCard.jsx';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Reveal, Words } from '../components/site/Motion.jsx';
@@ -360,6 +361,7 @@ export default function Workspace({ slug }) {
   const now = useNow();
   const { loading, user, profile, onboarded } = useParticipant();
   const [ws, setWs] = useState(undefined);
+  const [discordRequired, setDiscordRequired] = useState(null); // hackathon id, when submitting needs Discord
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
@@ -371,6 +373,13 @@ export default function Workspace({ slug }) {
     if (!user) { setWs(null); return; }
     supabase.rpc('claim_my_registrations').then(load);
   }, [loading, user, load]);
+
+  useEffect(() => {
+    let live = true;
+    supabase.from('hackathons').select('id,discord_required').eq('slug', slug).maybeSingle()
+      .then(({ data }) => { if (live) setDiscordRequired(data?.discord_required ? data.id : null); });
+    return () => { live = false; };
+  }, [slug]);
 
   if (loading || ws === undefined) return <main id="main" className="ws"><div className="shell"><p className="mono dash-wait">Loading workspace…</p></div></main>;
 
@@ -411,6 +420,7 @@ export default function Workspace({ slug }) {
           </Reveal>
         </header>
 
+        {discordRequired && <DiscordCard hackathonId={discordRequired} required className="ws-discord" />}
         <CommunityCard url={h.community_url} />
 
         <div className="ws-grid">
