@@ -780,6 +780,8 @@ input:focus-visible + .ck-box { outline: 2px solid var(--signal); outline-offset
 .entry-steps li.now { background: var(--signal); color: var(--signal-ink); }
 .entry-joined { display: grid; gap: 14px; justify-items: center; text-align: center; }
 .entry-joined .discord { width: 100%; text-align: left; }
+.ws-discord { margin: 0 0 28px; }
+.ws-discord .btn { justify-self: start; }
 .entry { scroll-margin-top: 110px; }
 .discord b { color: var(--paper); overflow-wrap: anywhere; }
 .entry-joined .pass-stage { padding: 0; }

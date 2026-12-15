@@ -30,7 +30,7 @@ function Steps({ at }) {
   );
 }
 
-export default function EntryPanel({ event, discordInvite }) {
+export default function EntryPanel({ event, discord = false }) {
   const now = useNow();
   const { loading, user, profile, onboarded } = useParticipant();
   const [registration, setRegistration] = useState(undefined); // undefined = not checked yet
@@ -177,8 +177,9 @@ export default function EntryPanel({ event, discordInvite }) {
 
           {view === 'joined' && (
             <div className="entry-joined">
+              {discord && event.discordRequired && <DiscordCard hackathonId={event.id} required />}
               <CommunityCard url={community} compact />
-              {discordInvite && <DiscordCard registrationId={registration.id} invite={discordInvite} />}
+              {discord && !event.discordRequired && <DiscordCard hackathonId={event.id} />}
               <HackerPass
                 stamped="sent"
                 data={{ event: event.name, name: profile?.display_name, email: user.email, handle: profile?.username, role: profile?.craft, level: profile?.level, skills: (profile?.skills || []).join(', '), team: team ? `${team.name} · ${team.members}/${team.cap}` : 'None yet', format: registration.format }}

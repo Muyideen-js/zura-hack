@@ -2,22 +2,28 @@
 
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabase/browser.js';
+import { DISCORD_INVITE } from '../../../lib/discord-public.js';
 
 // Connects the participant's Discord account and gives them the Builder role.
-export default function DiscordCard({ registrationId, invite }) {
+// `required` = the hackathon only accepts submissions from teams who all connected.
+export default function DiscordCard({ hackathonId, required = false, className = '' }) {
   const [link, setLink] = useState(undefined); // undefined = not checked yet
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let live = true;
-    supabase.from('registration_discord').select('discord_username').eq('registration_id', registrationId).maybeSingle()
-      .then(({ data }) => { if (live) setLink(data || null); });
+    (async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      const { data } = await supabase.from('registrations').select('registration_discord(discord_username)')
+        .eq('hackathon_id', hackathonId).eq('user_id', session?.user?.id || '').maybeSingle();
+      if (live) setLink(data?.registration_discord || null);
+    })();
     // Coming back from Discord with the browser's Back button restores the page as it was left.
     const restored = (e) => { if (e.persisted) setBusy(false); };
     window.addEventListener('pageshow', restored);
     return () => { live = false; window.removeEventListener('pageshow', restored); };
-  }, [registrationId]);
+  }, [hackathonId]);
 
   async function connect() {
     setBusy(true);
@@ -36,18 +42,18 @@ export default function DiscordCard({ registrationId, invite }) {
 
   if (link === undefined) return null;
   return (
-    <section className="entry-card discord" aria-labelledby="discord-h">
-      <span className="entry-k mono">Discord</span>
+    <section className={`entry-card discord${required && !link ? ' entry-cta' : ''} ${className}`} aria-labelledby="discord-h">
+      <span className="entry-k mono">{required && !link ? 'Required · Discord' : 'Discord'}</span>
       {link ? (
         <>
           <h2 id="discord-h">You&apos;re connected.</h2>
           <p>You joined as <b>{link.discord_username}</b> with the Builder role.</p>
-          <a className="btn btn-line" href={invite} target="_blank" rel="noopener noreferrer">Open Discord <span aria-hidden="true">&#8599;</span></a>
+          <a className="btn btn-line" href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Open Discord <span aria-hidden="true">&#8599;</span></a>
         </>
       ) : (
         <>
-          <h2 id="discord-h">Get your Builder role.</h2>
-          <p>Connect Discord and we&apos;ll add you to the server.</p>
+          <h2 id="discord-h">{required ? 'Connect Discord to submit.' : 'Get your Builder role.'}</h2>
+          <p>{required ? 'Everyone on your team must connect before you can submit. You join the server with the Builder role.' : "Connect Discord and we'll add you to the server."}</p>
           <p className="rg-error" role="alert">{error}</p>
           <button type="button" className="btn btn-signal" onClick={connect} disabled={busy}>{busy ? 'Opening Discord…' : 'Connect Discord'} <span aria-hidden="true">&rarr;</span></button>
         </>

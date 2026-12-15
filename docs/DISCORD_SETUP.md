@@ -56,3 +56,13 @@ Open the Beta Edition page while signed in and registered, and choose **Connect 
 
 If it says the bot is missing a permission, the bot's role is below Builder (step 4) or the bot token is wrong.
 Details are in Netlify under **Logs > Functions**.
+
+## 7. Make Discord required and email everyone
+
+Only after step 6 works. In the Supabase SQL Editor, run all of `supabase/migrations/019_discord_required.sql`. It:
+
+- requires everyone on a team to connect Discord before the team can submit (teams that already submitted can still edit)
+- adds that rule to the Beta Edition rules and a Connect Discord step to the welcome email
+- emails every registrant who hasn't connected yet. The result shows how many were queued.
+
+The emails go out through the normal outbox. If the daily Resend limit is reached, the rest wait and send the next day.
