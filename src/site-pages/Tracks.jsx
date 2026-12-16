@@ -7,9 +7,9 @@ import { Reveal, SectionHead, Words } from '../components/site/Motion.jsx';
 import { TRACKS, TrackIcon } from '../components/site/tracks.jsx';
 
 const PODIUM = [
-  { place: '2', suffix: 'nd', title: 'Runner up', h: 72 },
-  { place: '1', suffix: 'st', title: 'Overall winner', prize: '$1,000', h: 100 },
-  { place: '3', suffix: 'rd', title: 'Third place', h: 56 },
+  { place: '2', suffix: 'nd', title: 'Runner up', prize: '$300', h: 72 },
+  { place: '1', suffix: 'st', title: 'Overall winner', prize: '$500', h: 100 },
+  { place: '3', suffix: 'rd', title: 'Third place', prize: '$200', h: 56 },
 ];
 
 const AWARDS = ['Best design', 'Best beginner team', 'Most creative idea', "People's choice"];
@@ -208,21 +208,21 @@ export default function Tracks() {
 
       <section className="sec" id="tracks" aria-labelledby="tr-h">
         <div className="shell">
-          <SectionHead index="01" kicker="Tracks" title="Three tracks. *One* entry." id="tr-h" lede="Every project enters one track and competes for the same prize. Ideas are only examples." />
+          <SectionHead index="01" kicker="Tracks" title="Three tracks. *One* entry." id="tr-h" lede="Every project enters one track and competes for the same prizes. Ideas are only examples." />
           <Selector />
         </div>
       </section>
 
       <section className="sec" id="prizes" aria-labelledby="pr-h">
         <div className="shell">
-          <SectionHead index="02" kicker="Prizes" title="Real prizes for *real builds.*" id="pr-h" />
+          <SectionHead index="02" kicker="Prizes" title="Real prizes for *real builds.*" id="pr-h" lede="$1,000 for the top three projects." />
           <div className="podium">
             {PODIUM.map((p, k) => (
               <div className={`pod pod-${p.place}`} key={p.place}>
                 <Reveal className="pod-label" delay={0.3 + k * 0.1}>
                   <span className="pod-place">{p.place}<sup>{p.suffix}</sup></span>
                   <strong>{p.title}</strong>
-                  {p.prize ? <span className="pod-prize">{p.prize}</span> : <span className="mono">Announcing soon</span>}
+                  <span className="pod-prize">{p.prize}</span>
                 </Reveal>
                 <motion.div
                   className="pod-block"
