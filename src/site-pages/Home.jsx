@@ -446,7 +446,7 @@ function Bento() {
             </svg>
             <span className="badge-core" aria-hidden="true">&#9733;</span>
             <h3>Real prizes</h3>
-            <p>First, second and third place share $1,000, plus special awards.</p>
+            <p>$500 for first, $300 for second and $200 for third, plus special awards.</p>
           </Reveal>
           <Reveal className="bt bt-net" delay={0.08}>
             <svg viewBox="0 0 300 140" aria-hidden="true" className="net">

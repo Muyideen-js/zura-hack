@@ -549,7 +549,8 @@ a.ftr-status:hover .ftr-status-big, a.ftr-status:focus-visible .ftr-status-big {
 .pod-place { font: 600 clamp(1.7rem, 4vw, 3.5rem)/.85 var(--f-display); letter-spacing: -.05em; }
 .pod-place sup { font-size: .32em; vertical-align: top; position: relative; top: .3em; margin-left: 4px; letter-spacing: 0; }
 .pod-label strong { font-size: 1.2rem; }
-.pod-label .mono { color: var(--dim); }
+.pod-prize { font: 700 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--f-display); letter-spacing: -.03em; }
+.pod-1 .pod-prize { color: var(--signal); }
 .pod-block { height: calc(var(--h) * 1% - 120px); min-height: 80px; background: var(--ink-3); border: 1px solid var(--rule); border-bottom: 0; }
 .pod-1 .pod-block { background: var(--signal); border-color: var(--signal); }
 .pod-1 .pod-place { color: var(--signal); }
